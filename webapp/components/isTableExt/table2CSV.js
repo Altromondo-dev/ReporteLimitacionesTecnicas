@@ -1,1 +1,180 @@
-jQuery.fn.TableCSVExport=function(e){var e=jQuery.extend({separator:",",header:[],columns:[],extraHeader:"",extraData:[],insertBefore:"",delivery:"popup",emptyValue:"",showHiddenRows:false,rowFilter:"",filename:"download.csv"},e);var t=[];var r=[];var n=this;var i=e.columns.length==0?true:false;var a=[];var o=0;var l=null;var u=e.header.length;var s=[];if(u>0){if(i){for(var d=0;d<u;d++){if(e.header[d]==e.insertBefore){s[s.length]=w(e.extraHeader);l=d}s[s.length]=w(e.header[d])}}else if(!i){for(var f=0;f<u;f++){for(var d=0;d<e.columns.length;d++){if(e.columns[d]==e.header[f]){if(e.columns[d]==e.insertBefore){s[s.length]=w(e.extraHeader);l=f}s[s.length]=w(e.header[f]);a[o]=f;o++}}}}}else{v(n).find("th").each(function(){if(jQuery(this).css("display")!="none"||e.showHiddenRows)s[s.length]=w(jQuery(this).html())})}y(s);if(i){var h=0;c(n).each(function(){var t=[];var r=0;v(this).find("td").each(function(){if(r==l){t[t.length]=jQuery.trim(e.extraData[h-1])}if(jQuery(this).css("display")!="none"||e.showHiddenRows){if(jQuery.trim(jQuery(this).html())==""){t[t.length]=w(e.emptyValue)}else{t[t.length]=jQuery.trim(w(jQuery(this).html()))}}r++});y(t);h++})}else{var h=0;c(n).each(function(){var t=[];var r=0;var n=0;v(this).find("td").each(function(){if(r in a&&n==l){t[t.length]=jQuery.trim(w(e.extraData[h-1]))}if((jQuery(this).css("display")!="none"||e.showHiddenRows)&&r in a){t[t.length]=jQuery.trim(w(jQuery(this).html()))}r++;n++});y(t);h++})}function c(t){return jQuery(t).find("tr"+e.rowFilter)}function v(t){if(e.showHiddenRows){return jQuery(t)}else{return jQuery(t).filter(":visible")}}if(e.delivery=="popup"||e.delivery=="download"){var m=t.join("\n");return g(m)}else{var m=t.join("\n");return m}function y(r){var n=r.join("");if(r.length>0&&n!=""){var i=r.join(e.separator);t[t.length]=jQuery.trim(i)}}function w(e){var t=new RegExp(/["]/g);var r=e.replace(t,'""');r=r.replace("<br>"," ");if(!(r!=null&&typeof r==="object"))r="<span>"+r+"</span>";r=$(r).text().trim();if(r=="")return"";return'"'+r+'"'}function g(t){if(e.delivery=="download"){var r=new Blob(["\ufeff"+t],{type:"text/csv;charset=utf-8;"});if(navigator.msSaveBlob){navigator.msSaveBlob(r,e.filename)}else{var n=document.createElement("a");var i=URL.createObjectURL(r);var a=navigator.userAgent.indexOf("Safari")!=-1&&navigator.userAgent.indexOf("Chrome")==-1;if(a)n.setAttribute("target","_blank");n.setAttribute("href",i);n.setAttribute("download",e.filename);n.style="visibility:hidden";document.body.appendChild(n);n.click();document.body.removeChild(n)}return true}else{var o=window.open("","csv","height=400,width=600");o.document.write("<html><head><title>CSV</title>");o.document.write("</head><body >");o.document.write('<textArea cols=70 rows=15 wrap="off" >');o.document.write(t);o.document.write("</textArea>");o.document.write("</body></html>");o.document.close();return true}}};
+jQuery.fn.TableCSVExport = function (options) {
+	var options = jQuery.extend({
+			separator: ',',
+			header: [],
+			columns: [],
+			extraHeader: "",
+			extraData: [],
+			insertBefore: "",
+			delivery: 'popup' /* popup, value, download */ ,
+			emptyValue: '',
+			showHiddenRows: false,
+			rowFilter: "",
+			filename: "download.csv"
+		},
+		options);
+
+	var csvData = [];
+	var headerArr = [];
+	var el = this;
+	var basic = options.columns.length == 0 ? true : false;
+	var columnNumbers = [];
+	var columnCounter = 0;
+	var insertBeforeNum = null;
+	//header
+	var numCols = options.header.length;
+	var tmpRow = []; // construct header avalible array
+
+	if (numCols > 0) {
+		if (basic) {
+			for (var i = 0; i < numCols; i++) {
+				if (options.header[i] == options.insertBefore) {
+					tmpRow[tmpRow.length] = formatData(options.extraHeader);
+					insertBeforeNum = i;
+				}
+				tmpRow[tmpRow.length] = formatData(options.header[i]);
+			}
+		} else if (!basic) {
+			for (var o = 0; o < numCols; o++) {
+				for (var i = 0; i < options.columns.length; i++) {
+					if (options.columns[i] == options.header[o]) {
+						if (options.columns[i] == options.insertBefore) {
+							tmpRow[tmpRow.length] = formatData(options.extraHeader);
+							insertBeforeNum = o;
+						}
+						tmpRow[tmpRow.length] = formatData(options.header[o]);
+						columnNumbers[columnCounter] = o;
+						columnCounter++;
+					}
+				}
+			}
+		}
+	} else {
+		getAvailableElements(el).find('th').each(function () {
+			if (jQuery(this).css('display') != 'none' || options.showHiddenRows) tmpRow[tmpRow.length] = formatData(jQuery(this).html());
+		});
+	}
+
+	row2CSV(tmpRow);
+
+	// actual data
+	if (basic) {
+		var trCounter = 0;
+		getAvailableRows(el).each(function () {
+			var tmpRow = [];
+			var extraDataCounter = 0;
+			getAvailableElements(this).find('td').each(function () {
+				if (extraDataCounter == insertBeforeNum) {
+					tmpRow[tmpRow.length] = jQuery.trim(options.extraData[trCounter - 1]);
+				}
+				if (jQuery(this).css('display') != 'none' || options.showHiddenRows) {
+					if (jQuery.trim(jQuery(this).html()) == "") {
+						tmpRow[tmpRow.length] = formatData(options.emptyValue);
+					} else {
+						tmpRow[tmpRow.length] = jQuery.trim(formatData(jQuery(this).html()));
+					}
+				}
+				extraDataCounter++;
+			});
+			row2CSV(tmpRow);
+			trCounter++;
+		});
+	} else {
+		var trCounter = 0;
+		getAvailableRows(el).each(function () {
+			var tmpRow = [];
+			var columnCounter = 0;
+			var extraDataCounter = 0;
+			getAvailableElements(this).find('td').each(function () {
+				if ((columnCounter in columnNumbers) && (extraDataCounter == insertBeforeNum)) {
+					tmpRow[tmpRow.length] = jQuery.trim(formatData(options.extraData[trCounter - 1]));
+				}
+				if ((jQuery(this).css('display') != 'none' || options.showHiddenRows) && (columnCounter in columnNumbers)) {
+					tmpRow[tmpRow.length] = jQuery.trim(formatData(jQuery(this).html()));
+				}
+				columnCounter++;
+				extraDataCounter++;
+			});
+			row2CSV(tmpRow);
+			trCounter++;
+		});
+	}
+
+	function getAvailableRows(el) {
+		return jQuery(el).find('tr' + options.rowFilter);
+	}
+
+	function getAvailableElements(el) {
+		if (options.showHiddenRows) {
+			return jQuery(el);
+		} else {
+			return jQuery(el).filter(':visible');
+		}
+	}
+
+	if ((options.delivery == 'popup') || (options.delivery == 'download')) {
+		var mydata = csvData.join('\n');
+		return popup(mydata);
+	} else {
+		var mydata = csvData.join('\n');
+		return mydata;
+	}
+
+	function row2CSV(tmpRow) {
+		var tmp = tmpRow.join(''); // to remove any blank rows
+		// alert(tmp);
+		if (tmpRow.length > 0 && tmp != '') {
+			var mystr = tmpRow.join(options.separator);
+			csvData[csvData.length] = jQuery.trim(mystr);
+		}
+	}
+
+	function formatData(input) {
+		// mask " with "
+		var regexp = new RegExp(/["]/g); //"
+		var output = input.replace(regexp, '""');
+		// TODO: mask \""; at the end, so openoffice can open it correctly
+
+		// strip HTML
+		output = output.replace("<br>", " ");
+		if (!(output != null && typeof output === 'object')) output = "<span>" + output + "</span>"; // to be able to use jquery
+		output = $(output).text().trim();
+
+		if (output == "") return '';
+		return '"' + output + '"';
+	}
+
+	function popup(data) {
+		if (options.delivery == 'download') {
+			var blob = new Blob(['\ufeff' + data], {
+				type: 'text/csv;charset=utf-8;'
+			});
+			if (navigator.msSaveBlob) { // IE 10+
+				navigator.msSaveBlob(blob, options.filename);
+			} else {
+				var link = document.createElement("a");
+				var url = URL.createObjectURL(blob);
+				var isSafari = navigator.userAgent.indexOf('Safari') != -1 && navigator.userAgent.indexOf('Chrome') == -1;
+				if (isSafari) //if Safari open in new window to save file with random filename.
+					link.setAttribute("target", "_blank");
+				link.setAttribute("href", url);
+				link.setAttribute("download", options.filename);
+				link.style = "visibility:hidden";
+				document.body.appendChild(link);
+				link.click();
+				document.body.removeChild(link);
+			}
+			return true;
+		} else {
+			var generator = window.open('', 'csv', 'height=400,width=600');
+			generator.document.write('<html><head><title>CSV</title>');
+			generator.document.write('</head><body >');
+			generator.document.write('<textArea cols=70 rows=15 wrap="off" >');
+			generator.document.write(data);
+			generator.document.write('</textArea>');
+			generator.document.write('</body></html>');
+			generator.document.close();
+			return true;
+		}
+	}
+};

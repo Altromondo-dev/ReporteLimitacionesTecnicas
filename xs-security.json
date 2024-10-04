@@ -1,5 +1,5 @@
 {
-  "xsappname": "transenerreportelimitaciones",
+  "xsappname": "transenertechnicalLimitations",
   "tenant-mode": "dedicated",
   "description": "Security profile of called application",
   "scopes": [],

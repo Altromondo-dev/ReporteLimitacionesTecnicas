@@ -1,16 +1,16 @@
 sap.ui.define([
 	"sap/ui/core/mvc/Controller",
-	"transener/reportelimitaciones/utils/FormatHelper",
-	"transener/reportelimitaciones/services/AlcanceServices",
-	"transener/reportelimitaciones/services/EmpresaServices",
-	"transener/reportelimitaciones/services/LimitacionesTecnicasServices",
-	"transener/reportelimitaciones/services/TiposServices",
+	"transener/technicalLimitations/utils/FormatHelper",
+	"transener/technicalLimitations/services/AlcanceServices",
+	"transener/technicalLimitations/services/EmpresaServices",
+	"transener/technicalLimitations/services/LimitacionesTecnicasServices",
+	"transener/technicalLimitations/services/TiposServices",
 	"sap/m/PDFViewer",
 	"sap/ui/model/json/JSONModel"
 ], function (Controller, FormatHelper, AlcanceServices, EmpresaServices, LimitacionesTecnicasServices, TiposServices) {
 	"use strict";
-	//comentario local  
-	return Controller.extend("transener.reportelimitaciones.controller.Main", {
+	//comentario local
+	return Controller.extend("transener.technicalLimitations.controller.Main", {
 		empresa: "",
 		loadedEstaciones: [],
 		serverFilters: [],
@@ -260,7 +260,7 @@ sap.ui.define([
 			// 	format:[4,2]
 			// });
 			if (this.imageUrl) {
-				doc.addImage(this.imageUrl, "PNG", 350, 10, 200, 45);
+				doc.addImage(this.imageUrl, "PNG", 350, 10, 250, 45);
 			}
 			//AGREGANADO SOCIEDAD
 			/*doc.setFontType("bold");
@@ -501,30 +501,8 @@ sap.ui.define([
 			} else if (oData["Tiposolucion"] == "2") {
 				doc.text(470, height, "X");
 			}
-			drawHorizontalLine(doc, height);
+
 			height = height + 25;
-			this.fontStyleB(doc);
-			doc.text(25, height, "N° LICENCIAS:");
-			drawHorizontalLine(doc, height);
-			this.fontStyle(doc);
-			height = height + 20;
-			// doc.text(25, height, "Fecha Real Fin:");
-			// this.fontStyle(doc);
-			doc.text(25, height, oData["Licencia"]);
-			height = height + 25;
-			drawHorizontalLine(doc, height - 20);
-			drawHorizontalLine(doc, height);
-			//height = height + 25;
-			this.fontStyleB(doc);
-			doc.text(25, height, "N° ORDEN:");
-			drawHorizontalLine(doc, height);
-			this.fontStyle(doc);
-			height = height + 20;
-			// doc.text(25, height, "Fecha Real Fin:");
-			// this.fontStyle(doc);
-			doc.text(25, height, oData["Orden"]);
-			height = height + 25;
-			drawHorizontalLine(doc, height - 20);
 
 			this.fontStyleB(doc);
 			doc.text(25, height, "BREVE DESCRIPCIÓN DE LA SOLUCIÓN:");
@@ -535,19 +513,15 @@ sap.ui.define([
 			doc.text(25, height, oData["Resumensolucion"], {
 				maxWidth: "560"
 			});
-			
-			
-			
-			
 
 			dimensions = doc.getTextDimensions(oData["Resumensolucion"]);
 
 			height = height + Math.ceil(dimensions.w / 560) * (dimensions.h + 3);
 
 			doc.setLineWidth(1);
-			doc.line(20, heightCancel, 20, height + 5);
-			doc.line(580, heightCancel, 580, height + 5);
-			drawHorizontalLine(doc, height);
+			doc.line(20, heightCancel, 20, height);
+			doc.line(580, heightCancel, 580, height);
+			drawHorizontalLine(doc, height - 5);
 
 			height = height + 25;
 			dimensions = doc.getTextDimensions(oData.CanJefNombre || "");
@@ -722,8 +696,8 @@ sap.ui.define([
 		},
 
 		getImageUrl: function () {
-			//transener/reportelimitaciones/utils/FormatHelper
-			//sap.ui.require(["transener/reportelimitaciones/images/transener.png", 'sap/ui/core/UIComponent'], function (JSONModel, UIComponent) {});
+			//transener/technicalLimitations/utils/FormatHelper
+			//sap.ui.require(["transener/technicalLimitations/images/transener.png", 'sap/ui/core/UIComponent'], function (JSONModel, UIComponent) {});
 
 			var that = this;
 			var xhr = new XMLHttpRequest();

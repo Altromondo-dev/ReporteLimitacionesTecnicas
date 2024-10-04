@@ -1,36 +1,27 @@
 {
-  "_version": "1.12.0",
+  "_version": "1.7.0",
   "sap.app": {
-    "id": "transener.reportelimitaciones",
+    "id": "transener.technicalLimitations",
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "applicationVersion": {
-      "version": "1.0.5"
+      "version": "2.0.28"
     },
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
     "sourceTemplate": {
-      "id": "servicecatalog.connectivityComponentForManifest",
-      "version": "0.0.0",
-      "toolsId": "9e631f14-0fec-4876-87a6-c9f9145c452f"
-    },
-    "dataSources": {
-      "Z_SCP_OPERACIONES_SRV": {
-        "uri": "/destinations/SAP_Gateway/sap/opu/odata/sap/Z_SCP_OPERACIONES_SRV/",
-        "type": "OData",
-        "settings": {
-          "localUri": "localService/metadata.xml"
-        }
-      }
+      "id": "ui5template.basicSAPUI5ApplicationProject",
+      "version": "1.40.12",
+      "toolsId": "89e501c7-bb84-49d7-944e-96a7c908e6bd"
     },
     "crossNavigation": {
       "inbounds": {
-        "technicalLimitations-Display": {
-          "semanticObject": "technicalLimitations",
+        "transeneroperacionestechnical-Display": {
+          "semanticObject": "transeneroperacionestechnical",
           "action": "Display",
           "title": "{{flpTitle}}",
           "subTitle": "{{flpSubtitle}}",
-          "icon": "sap-icon://accounting-document-verification",
+          "icon": "sap-icon://activity-individual",
           "signature": {
             "parameters": {},
             "additionalParameters": "allowed"
@@ -53,22 +44,27 @@
       "desktop": true,
       "tablet": true,
       "phone": true
-    }
+    },
+    "supportedThemes": [
+      "sap_hcb",
+      "sap_belize"
+    ]
   },
   "sap.ui5": {
-    "flexEnabled": false,
     "rootView": {
-      "viewName": "transener.reportelimitaciones.view.Main",
-      "type": "JS",
-      "async": false,
-      "id": "Main"
+      "viewName": "transener.technicalLimitations.view.Main",
+      "type": "JS"
     },
     "dependencies": {
-      "minUI5Version": "1.126.0",
+      "minUI5Version": "1.30.0",
       "libs": {
-        "sap.ui.layout": {},
         "sap.ui.core": {},
-        "sap.m": {}
+        "sap.m": {},
+        "sap.ui.layout": {},
+        "sap.ushell": {},
+        "sap.collaboration": {},
+        "sap.ui.comp": {},
+        "sap.uxap": {}
       }
     },
     "contentDensities": {
@@ -79,18 +75,8 @@
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
-          "bundleName": "transener.reportelimitaciones.i18n.i18n"
+          "bundleName": "transener.technicalLimitations.i18n.i18n"
         }
-      },
-      "": {
-        "type": "sap.ui.model.odata.v2.ODataModel",
-        "settings": {
-          "defaultOperationMode": "Server",
-          "defaultBindingMode": "OneWay",
-          "defaultCountMode": "Request"
-        },
-        "dataSource": "Z_SCP_OPERACIONES_SRV",
-        "preload": true
       }
     },
     "resources": {
@@ -98,7 +84,8 @@
         {
           "uri": "css/style.css"
         }
-      ]
+      ],
+      "utils": []
     }
   },
   "sap.platform.hcp": {
@@ -107,6 +94,6 @@
   },
   "sap.cloud": {
     "public": true,
-    "service": "transenerreportelimitaciones"
+    "service": "transenertechnicalLimitations"
   }
 }

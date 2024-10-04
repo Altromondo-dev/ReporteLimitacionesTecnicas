@@ -1,1 +1,245 @@
-sap.ui.define(["sap/ui/core/format/NumberFormat","sap/ui/core/format/DateFormat"],function(e,t){"use strict";return{_getFormatInstance:function(t,r){if(t===undefined||t===null){t=2}return e.getFloatInstance({minFractionDigits:t,maxFractionDigits:t,groupingEnabled:r})},xmlToJson:function(e){var t={};if(e.nodeType===1){if(e.attributes.length>0){t["@attributes"]={};for(var r=0;r<e.attributes.length;r++){var a=e.attributes.item(r);t["@attributes"][a.nodeName]=a.nodeValue}}}else if(e.nodeType===3){t=e.nodeValue}if(e.hasChildNodes()){for(var n=0;n<e.childNodes.length;n++){var i=e.childNodes.item(n);var o=i.nodeName;if(typeof t[o]==="undefined"){t[o]=this.xmlToJson(i)}else{if(typeof t[o].push==="undefined"){var s=t[o];t[o]=[];t[o].push(s)}t[o].push(this.xmlToJson(i))}}}return t},formatStrToDec:function(e,t){var r=false;return this._getFormatInstance(t).format(e,r)},formatDecimalWithThousands:function(e,t){var r=true;return this._getFormatInstance(t).format(e,r)},parseStrToDec:function(e,t){return e?this._getFormatInstance(t).parse(e):NaN},_specialCurrencies:[{CurrencyKey:"COP",Decimals:0},{CurrencyKey:"CLP",Decimals:0}],getCurrencyDecimals:function(e){var t=2;var r=jQuery.grep(this._specialCurrencies,function(t){return t.CurrencyKey===e});if(r.length>0){t=r[0].Decimals}return t},formatCurrency:function(e,t){var r=this.getCurrencyDecimals(t);var a=true;return this._getFormatInstance(r).format(e,a)},_getFormatNumberGatewayInstance:function(t){if(t===undefined||t===null){t=2}return e.getFloatInstance({minFractionDigits:t,maxFractionDigits:t,groupingEnabled:false})},formatDecimalForGatewayService:function(e,t){var r=this.parseStrToDec(e,t);return this._getFormatNumberGatewayInstance(t).format(r)},_numberFormatter:e.getFloatInstance({maxFractionDigits:0}),formatIntThousands:function(e){if(e){e=parseInt(e);if(!isNaN(e)){return this._numberFormatter.format(e)}}},_dateFormatter:t.getDateTimeInstance({pattern:"dd/MM/yyyy"}),_dateTimeFormatter:t.getDateTimeInstance({pattern:"dd/MM/yyyy HH:mm"}),parseDate:function(e){if(e){return this._dateFormatter.parse(e)}},formatDate:function(e){if(e){return this._dateFormatter.format(e)}},formatDateTime:function(e){if(e){return this._dateTimeFormatter.format(e)}},formatJsonDate:function(e){if(e){var t=e;if(typeof e==="string"){var r=e.replace("/Date(","");r=r.replace(")/","");r=parseInt(r);t=new Date(r)}t=new Date(t.getTime()+t.getTimezoneOffset()*60*1e3);return t}},formatStringToDate:function(e){if(this._getType(e)==="string"){e=new Date(parseInt(e.replace("/Date(","").replace(")/")))}return this.formatDate(e)},formatDateShortDesc:function(e){if(e){var r=t.getDateTimeInstance({pattern:"MMMM dd"},new sap.ui.core.Locale("en-US"));var a=r.format(e);return a}},formatDateWeekDayDesc:function(e){if(e){var r=t.getDateTimeInstance({pattern:"EEEE MMMM dd"},new sap.ui.core.Locale("en-US"));var a=r.format(e);return a}},formatWeekDayDesc:function(e){if(e){var r=t.getDateTimeInstance({pattern:"EEEE"},new sap.ui.core.Locale("en-US"));var a=r.format(e);return a}},formatDateMonthYear:function(e,r){if(e&&r){r-=1;var a=new Date(e,r,1);var n=t.getDateTimeInstance({pattern:"yyyy MMMM"},new sap.ui.core.Locale("en-US"));var i=n.format(a);return i}},_getType:function(e){return{}.toString.call(e).match(/\s([a-z|A-Z]+)/)[1].toLowerCase()}}});
+sap.ui.define([
+	//helpers
+	"sap/ui/core/format/NumberFormat",
+	"sap/ui/core/format/DateFormat"
+], function(NumberFormat, DateFormat) {
+	"use strict";
+
+	return {
+
+		/******************************************FLOAT************************************************/
+		_getFormatInstance: function(decimals, withThousands) {
+			if (decimals === undefined || decimals === null) {
+				decimals = 2;
+			}
+			return NumberFormat.getFloatInstance({
+				minFractionDigits: decimals,
+				maxFractionDigits: decimals,
+				// decimalSeparator: ",",
+				// groupingSeparator: ".",
+				groupingEnabled: withThousands
+			});
+		},
+		xmlToJson: function(xml) {
+
+			// Create the return object
+			var obj = {};
+			if (xml.nodeType === 1) { // element
+				// do attributes
+				if (xml.attributes.length > 0) {
+					obj["@attributes"] = {};
+					for (var j = 0; j < xml.attributes.length; j++) {
+						var attribute = xml.attributes.item(j);
+						obj["@attributes"][attribute.nodeName] = attribute.nodeValue;
+					}
+				}
+			} else if (xml.nodeType === 3) { // text
+				obj = xml.nodeValue;
+			}
+
+			// do children
+			if (xml.hasChildNodes()) {
+				for (var i = 0; i < xml.childNodes.length; i++) {
+					var item = xml.childNodes.item(i);
+					var nodeName = item.nodeName;
+					if (typeof(obj[nodeName]) === "undefined") {
+						obj[nodeName] = this.xmlToJson(item);
+					} else {
+						if (typeof(obj[nodeName].push) === "undefined") {
+							var old = obj[nodeName];
+							obj[nodeName] = [];
+							obj[nodeName].push(old);
+						}
+						obj[nodeName].push(this.xmlToJson(item));
+					}
+				}
+			}
+			return obj;
+		},
+		formatStrToDec: function(number, decimals) {
+			var withThousands = false;
+			return this._getFormatInstance(decimals).format(number, withThousands);
+		},
+
+		formatDecimalWithThousands: function(number, decimals) {
+			var withThousands = true;
+			return this._getFormatInstance(decimals).format(number, withThousands);
+		},
+
+		parseStrToDec: function(s, decimals) {
+			return (s) ? this._getFormatInstance(decimals).parse(s) : NaN;
+		},
+
+		/******************************************FLOAT para Currency************************************************/
+		_specialCurrencies: [{
+			CurrencyKey: "COP",
+			Decimals: 0
+		}, {
+			CurrencyKey: "CLP",
+			Decimals: 0
+		}],
+
+		getCurrencyDecimals: function(currencyKey) {
+			//default decimal places
+			var decimals = 2;
+			//finds currency
+			var results = jQuery.grep(this._specialCurrencies, function(currency) {
+				return currency.CurrencyKey === currencyKey;
+			});
+			if (results.length > 0) {
+				decimals = results[0].Decimals;
+			}
+			return decimals;
+		},
+
+		formatCurrency: function(amount, currencyKey) {
+			var decimals = this.getCurrencyDecimals(currencyKey);
+			var withThousands = true;
+			return this._getFormatInstance(decimals).format(amount, withThousands);
+		},
+
+		/******************************************FLOAT para Gateway************************************************/
+		_getFormatNumberGatewayInstance: function(decimals) {
+			if (decimals === undefined || decimals === null) {
+				decimals = 2;
+			}
+			return NumberFormat.getFloatInstance({
+				minFractionDigits: decimals,
+				maxFractionDigits: decimals,
+				// decimalSeparator: ".",
+				// groupingSeparator: ",",
+				groupingEnabled: false
+			});
+		},
+
+		formatDecimalForGatewayService: function(number, decimals) {
+			//parsea valor
+			var numberDec = this.parseStrToDec(number, decimals);
+			//formatea para gateway
+			return this._getFormatNumberGatewayInstance(decimals).format(numberDec);
+		},
+
+		/******************************************NUMERIC************************************************/
+		_numberFormatter: NumberFormat.getFloatInstance({
+			maxFractionDigits: 0
+				//decimalSeparator: "."
+		}),
+
+		formatIntThousands: function(n) {
+			if (n) {
+				n = parseInt(n);
+				if (!isNaN(n)) {
+					return this._numberFormatter.format(n);
+				}
+			}
+		},
+
+		/******************************************DATE************************************************/
+		_dateFormatter: DateFormat.getDateTimeInstance({
+			pattern: "dd/MM/yyyy"
+		}),
+		_dateTimeFormatter: DateFormat.getDateTimeInstance({
+			pattern: "dd/MM/yyyy HH:mm"
+		}),
+
+		parseDate: function(s) {
+			if (s) {
+				return this._dateFormatter.parse(s);
+			}
+		},
+
+		formatDate: function(d) {
+			if (d) {
+				return this._dateFormatter.format(d);
+			}
+		},
+		formatDateTime: function(d) {
+			if (d) {
+				return this._dateTimeFormatter.format(d);
+			}
+		},
+
+		formatJsonDate: function(d) {
+			if (d) {
+				var date = d;
+				if (typeof d === "string") {
+					var ticks = d.replace("/Date(", "");
+					ticks = ticks.replace(")/", "");
+					ticks = parseInt(ticks);
+					date = new Date(ticks);
+				}
+				//fixes GMT offset
+				date = new Date(date.getTime() + date.getTimezoneOffset() * 60 * 1000);
+				return date;
+			}
+		},
+
+		formatStringToDate: function(d) {
+			if (this._getType(d) === 'string') {
+				d = new Date(parseInt(d.replace("/Date(", "").replace(")/")));
+			}
+			return this.formatDate(d);
+		},
+
+		formatDateShortDesc: function(d) {
+			if (d) {
+				//formatting
+				var f = DateFormat.getDateTimeInstance({
+						pattern: "MMMM dd"
+					},
+					new sap.ui.core.Locale("en-US")
+				);
+				var r = f.format(d);
+				return r;
+			}
+		},
+
+		formatDateWeekDayDesc: function(d) {
+			if (d) {
+				//formatting
+				var f = DateFormat.getDateTimeInstance({
+						pattern: "EEEE MMMM dd"
+					},
+					new sap.ui.core.Locale("en-US")
+				);
+				var r = f.format(d);
+				return r;
+			}
+		},
+
+		formatWeekDayDesc: function(d) {
+			if (d) {
+				//formatting
+				var f = DateFormat.getDateTimeInstance({
+						pattern: "EEEE"
+					},
+					new sap.ui.core.Locale("en-US")
+				);
+				var r = f.format(d);
+				return r;
+			}
+		},
+
+		formatDateMonthYear: function(year, month) {
+			if (year && month) {
+				//shifts month to index 0
+				month -= 1;
+				//creates date
+				var d = new Date(year, month, 1);
+				//formatting
+				var f = DateFormat.getDateTimeInstance({
+						pattern: "yyyy MMMM"
+					},
+					new sap.ui.core.Locale("en-US")
+				);
+				var r = f.format(d);
+				//r = r.toUpperCase();
+				return r;
+			}
+		},
+
+		_getType: function(obj) {
+			return ({}).toString.call(obj).match(/\s([a-z|A-Z]+)/)[1].toLowerCase();
+		}
+	};
+});

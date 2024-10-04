@@ -1,1 +1,16 @@
-sap.ui.define(["transener/reportelimitaciones/services/oDataServices"],function(e){"use strict";return{LoadEmpresa:function(r,s){var a=e.getModel();a.read("/EmpresaUsuarioSet",{success:r,error:s})}}});
+sap.ui.define([
+	"transener/technicalLimitations/services/oDataServices"
+], function(oDataServices) {
+	"use strict";
+
+	return {
+
+		LoadEmpresa: function(onSuccessCallback, onErrorCallback) {
+			var odataModel = oDataServices.getModel();
+			odataModel.read("/EmpresaUsuarioSet", {
+				success: onSuccessCallback,
+				error: onErrorCallback
+			});
+		}
+	};
+});

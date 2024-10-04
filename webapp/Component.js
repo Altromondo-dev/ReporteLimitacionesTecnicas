@@ -1,1 +1,30 @@
-sap.ui.define(["sap/ui/core/UIComponent","sap/ui/Device","transener/reportelimitaciones/model/models","transener/reportelimitaciones/components/isComboBox","transener/reportelimitaciones/components/isFilterBar","transener/reportelimitaciones/components/isTable"],function(e,t,i,n,o,r){"use strict";return e.extend("transener.reportelimitaciones.Component",{metadata:{manifest:"json"},init:function(){e.prototype.init.apply(this,arguments);this.setModel(i.createDeviceModel(),"device")}})});
+sap.ui.define([
+	"sap/ui/core/UIComponent",
+	"sap/ui/Device",
+	"transener/technicalLimitations/model/models",
+	"transener/technicalLimitations/components/isComboBox",
+	"transener/technicalLimitations/components/isFilterBar",
+	"transener/technicalLimitations/components/isTable"
+], function(UIComponent, Device, models, isComboBox, isFilterBar, isTable) {
+	"use strict";
+
+	return UIComponent.extend("transener.technicalLimitations.Component", {
+
+		metadata: {
+			manifest: "json"
+		},
+
+		/**
+		 * The component is initialized by UI5 automatically during the startup of the app and calls the init method once.
+		 * @public
+		 * @override
+		 */
+		init: function() {
+			// call the base component's init function
+			UIComponent.prototype.init.apply(this, arguments);
+
+			// set the device model
+			this.setModel(models.createDeviceModel(), "device");
+		}
+	});
+});
