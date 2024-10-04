@@ -1,0 +1,1 @@
+sap.ui.define(["transener/reportelimitaciones/services/oDataServices"],function(e){"use strict";return{LoadAlcance:function(r,i){var a=[];var t="ZZALCANCE";a.push(new sap.ui.model.Filter("Domname",sap.ui.model.FilterOperator.EQ,t));var s=e.getModel();s.read("/TipoLimitacionSet",{filters:a,success:r,error:i})}}});

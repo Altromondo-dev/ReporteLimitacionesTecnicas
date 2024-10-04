@@ -1,0 +1,190 @@
+{
+    "resources": [
+        {
+            "name": "services/EmpresaServices-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/Main.view.js"
+        },
+        {
+            "name": "resources/transeneroperacionestechnicall/transeneroperacionestechnicallimitations/neo-app.json"
+        },
+        {
+            "name": "resources/transeneroperacionestechnicall/transeneroperacionestechnicallimitations/di.code-validation.core_issues.json"
+        },
+        {
+            "name": "resources/sap-ui-version.json"
+        },
+        {
+            "name": "manifest.json"
+        },
+        {
+            "name": "components/isTableExt/table2CSV.js"
+        },
+        {
+            "name": "resources/transeneroperacionestechnicall/transeneroperacionestechnicallimitations/resources.json",
+            "merged": true
+        },
+        {
+            "name": "utils/jspdf.min.js"
+        },
+        {
+            "name": "utils/jspdf.js"
+        },
+        {
+            "name": "utils/FormatHelper.js"
+        },
+        {
+            "name": "services/oDataServices.js"
+        },
+        {
+            "name": "services/TiposServices.js"
+        },
+        {
+            "name": "services/LimitacionesTecnicasServices.js"
+        },
+        {
+            "name": "services/EstacionesServices.js"
+        },
+        {
+            "name": "services/EmpresaServices.js"
+        },
+        {
+            "name": "services/AlcanceServices.js"
+        },
+        {
+            "name": "model/models.js"
+        },
+        {
+            "name": "ext/table2CSV.js"
+        },
+        {
+            "name": "controller/Main.controller.js"
+        },
+        {
+            "name": "components/isTable.js"
+        },
+        {
+            "name": "components/isFilterBar.js"
+        },
+        {
+            "name": "components/isComboBox.js"
+        },
+        {
+            "name": "Component.js"
+        },
+        {
+            "name": "manifest-bundle.zip"
+        },
+        {
+            "name": "Component-preload.js",
+            "merged": true
+        },
+        {
+            "name": "controller/Main-dbg.controller.js",
+            "isDebug": true
+        },
+        {
+            "name": "view/Main-dbg.view.js",
+            "isDebug": true
+        },
+        {
+            "name": "utils/jspdf.min-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "utils/jspdf-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "utils/FormatHelper-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/oDataServices-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/TiposServices-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/LimitacionesTecnicasServices-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "services/EstacionesServices-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "i18n/i18n.properties",
+            "raw": "i18n/i18n.properties"
+        },
+        {
+            "name": "services/AlcanceServices-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "model/models-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "ext/table2CSV-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "components/isTableExt/table2CSV-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "components/isTable-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "components/isFilterBar-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "components/isComboBox-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "Component-dbg.js",
+            "isDebug": true
+        },
+        {
+            "name": "../../sap-ui-version.json"
+        },
+        {
+            "name": "neo-app.json"
+        },
+        {
+            "name": "di.code-validation.core_issues.json"
+        },
+        {
+            "name": "view/Form.fragment.xml"
+        },
+        {
+            "name": "localService/metadata.xml"
+        },
+        {
+            "name": "images/transener.png"
+        },
+        {
+            "name": "images/TRANSBA.png"
+        },
+        {
+            "name": "css/transener.png"
+        },
+        {
+            "name": "css/style.css"
+        },
+        {
+            "name": "css/TRANSBA.png"
+        },
+        {
+            "name": "index.html"
+        }
+    ]
+}

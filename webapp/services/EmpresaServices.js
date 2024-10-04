@@ -1,0 +1,1 @@
+sap.ui.define(["transener/reportelimitaciones/services/oDataServices"],function(e){"use strict";return{LoadEmpresa:function(r,s){var a=e.getModel();a.read("/EmpresaUsuarioSet",{success:r,error:s})}}});

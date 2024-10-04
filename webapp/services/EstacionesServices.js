@@ -1,0 +1,1 @@
+sap.ui.define(["transener/reportelimitaciones/services/oDataServices"],function(e){"use strict";return{LoadEstaciones:function(r,s,i){var t=[];t.push(new sap.ui.model.Filter("Empresa",sap.ui.model.FilterOperator.EQ,r));var a=e.getModel();a.read("/EstacionesSet",{filters:t,success:s,error:i})}}});

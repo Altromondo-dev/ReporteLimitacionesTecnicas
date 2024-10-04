@@ -1,0 +1,206 @@
+<core:FragmentDefinition xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.ui.layout.form"
+	xmlns:l="sap.ui.layout" xmlns:core="sap.ui.core" xmlns:u="sap.ui.unified" xmlns:custom="transener.reportelimitaciones.components"
+	displayBlock="true" xmlns="sap.m">
+	<VBox>
+		<HBox alignItems="Center" direction="Row" width="auto" height="auto" class="sapUiMediumMargin ContentHeader" renderType="Div"
+			displayInline="false">
+			<items>
+				<!--<HBox alignItems="Start" width="65%" class="ContentTitle" justifyContent="Start">
+					<items>
+						<Title text="{i18n>textHeader}" titleStyle="H3" class="titleBlue" textAlign="Begin" visible="true"/>
+					</items>
+					<layoutData/>
+				</HBox>-->
+				<VBox alignItems="Center" direction="Column" class="sapUiHideOnPhone ContentImg" fitContainer="false" width="35%" height="auto"
+					justifyContent="End" renderType="Div" visible="true" displayInline="false">
+					<items>
+						<Image src="/img/{LimitacionesModel>/Empresa}.png" height="auto" width="200px" densityAware="false"/>
+					</items>
+					<layoutData/>
+				</VBox>
+			</items>
+			<layoutData/>
+		</HBox>
+		<VBox class="colorGray sapUiSmallMargin">
+			<items>
+				<f:Form editable="true" class="sapUiTinyMargin">
+					<f:layout>
+						<f:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0"
+							emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+					</f:layout>
+					<f:formContainers>
+						<f:FormContainer>
+							<f:formElements>
+								<f:FormElement >
+									<f:fields>
+										<Label text="{i18n>LblTipoLimit}:" class="topLabel TextEnd">
+											<layoutData>
+												<l:GridData span="XL2 L2 M2 S12"/>
+											</layoutData>
+										</Label>
+										<Input enabled="false" value="{LimitacionesModel>/Tipolimitacion}">
+											<layoutData>
+												<l:GridData span="XL3 L3 M3 S12"/>
+											</layoutData>
+										</Input>
+										<Label text="{i18n>LblAlcance}:" class="topLabel TextEnd">
+											<layoutData>
+												<l:GridData span="XL3 L3 M3 S12"/>
+											</layoutData>
+										</Label>
+										<Input enabled="false" value="{LimitacionesModel>/Alcance}">
+											<layoutData>
+												<l:GridData span="XL3 L3 M3 S12"/>
+											</layoutData>
+										</Input>
+									</f:fields>
+								</f:FormElement>
+								<f:FormElement>
+									<f:fields>
+										<Label text="{i18n>LblEstacion}:" class="topLabel TextEnd">
+											<layoutData>
+												<l:GridData span="XL2 L2 M2 S12"/>
+											</layoutData>
+										</Label>
+										<Input enabled="false" value="{LimitacionesModel>/Estacion}">
+											<layoutData>
+												<l:GridData span="XL3 L3 M3 S12"/>
+											</layoutData>
+										</Input>
+										<Label text="{i18n>LblFechaInit}:" class="topLabel TextEnd">
+											<layoutData>
+												<l:GridData span="XL3 L3 M3 S12"/>
+											</layoutData>
+										</Label>
+										<Input enabled="false" value="{LimitacionesModel>/Fechainicio}">
+											<layoutData>
+												<l:GridData span="XL3 L3 M3 S12"/>
+											</layoutData>
+										</Input>
+									</f:fields>
+								</f:FormElement>
+								<f:FormElement>
+									<f:fields>
+										<Label text="{i18n>LblEquipo}:" class="topLabel TextEnd">
+											<layoutData>
+												<l:GridData span="XL2 L2 M2 S12"/>
+											</layoutData>
+										</Label>
+										<Input enabled="false" value="{LimitacionesModel>/Equipo}">
+											<layoutData>
+												<l:GridData span="XL3 L3 M3 S12"/>
+											</layoutData>
+										</Input>
+										<Label text="{i18n>LblFechaFin}:" class="topLabel TextEnd">
+											<layoutData>
+												<l:GridData span="XL3 L3 M3 S12"/>
+											</layoutData>
+										</Label>
+										<Input enabled="false" value="{LimitacionesModel>/Fecharfin}">
+											<layoutData>
+												<l:GridData span="XL3 L3 M3 S12"/>
+											</layoutData>
+										</Input>
+									</f:fields>
+								</f:FormElement>
+								<f:FormElement>
+									<f:fields>
+										<Label text="{i18n>LblEquipoAd}:" class="topLabel TextEnd">
+											<layoutData>
+												<l:GridData span="XL2 L2 M2 S12"/>
+											</layoutData>
+										</Label>
+										<Input enabled="false" value="{LimitacionesModel>/Equipoad}"><layoutData>
+												<l:GridData span="XL3 L3 M3 S12"/>
+											</layoutData></Input>
+									</f:fields>
+								</f:FormElement>
+								<f:FormElement>
+									<f:fields>
+										<Label text="{i18n>LblDescrip}:" class="sapUiMediumMarginTop TitleBolder"></Label>
+									</f:fields>
+								</f:FormElement>
+								<f:FormElement>
+									<f:fields>
+										<TextArea value="{LimitacionesModel>/Descripcion}" rows="5" width="100%" enabled="false"></TextArea>
+									</f:fields>
+								</f:FormElement>
+								<f:FormElement>
+									<f:fields>
+										<Label text="{i18n>LblCausa}:" class="topLabel TitleBolder"></Label>
+									</f:fields>
+								</f:FormElement>
+								<f:FormElement>
+									<f:fields>
+										<TextArea value="{LimitacionesModel>/Causa}" rows="5" enabled="false"></TextArea>
+									</f:fields>
+								</f:FormElement>
+							</f:formElements>
+						</f:FormContainer>
+					</f:formContainers>
+				</f:Form>
+			</items>
+			<layoutData/>
+		</VBox>
+		<!--<f:Form editable="true">
+			<f:layout>
+				<f:ResponsiveGridLayout labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" adjustLabelSpan="false" emptySpanXL="0" emptySpanL="0"
+					emptySpanM="0" emptySpanS="0" columnsXL="1" columnsL="1" columnsM="1" singleContainerFullSize="false"/>
+			</f:layout>
+			<f:formContainers>
+				<f:FormContainer>
+					<f:formElements>
+						<f:FormElement >
+							<f:fields>
+								<Label text="{i18n>Informo}:" class="topLabel TextEnd TitleBolder">
+									<layoutData>
+										<l:GridData span="XL2 L2 M2 S12"/>
+									</layoutData>
+								</Label>
+								<Input value="{LimitacionesModel>/InformanteNombre}" enabled="false">
+									<layoutData>
+										<l:GridData span="XL3 L3 M3 S12"/>
+									</layoutData>
+								</Input>
+								<Label text="{i18n>Registro}:" class="topLabel TextEnd TitleBolder">
+									<layoutData>
+										<l:GridData span="XL3 L3 M3 S12"/>
+									</layoutData>
+								</Label>
+								<Input value="" enabled="false">
+									<layoutData>
+										<l:GridData span="XL3 L3 M3 S12"/>
+									</layoutData>
+								</Input>
+							</f:fields>
+						</f:FormElement>
+						<f:FormElement>
+							<f:fields>
+								<Label text="{i18n>Firma}:" class="sapUiSmallMarginTop TextEnd">
+									<layoutData>
+										<l:GridData span="XL2 L2 M2 S12"/>
+									</layoutData>
+								</Label>
+								<Image src="data:image/gif;base64,{LimitacionesModel>/InformanteFirma}" height="70px" width="200px" densityAware="false">
+									<layoutData>
+										<l:GridData span="XL3 L3 M3 S12"/>
+									</layoutData>
+								</Image>
+								<Label text="{i18n>Firma}:" class="sapUiSmallMarginTop TextEnd">
+									<layoutData>
+										<l:GridData span="XL3 L3 M3 S12"/>
+									</layoutData>
+								</Label>
+								<Image src="" height="70px" width="200px" densityAware="false">
+									<layoutData>
+										<l:GridData span="XL3 L3 M3 S12"/>
+									</layoutData>
+								</Image>
+							</f:fields>
+						</f:FormElement>
+					</f:formElements>
+				</f:FormContainer>
+			</f:formContainers>
+		</f:Form>-->
+	</VBox>
+</core:FragmentDefinition>

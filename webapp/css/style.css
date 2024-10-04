@@ -1,0 +1,428 @@
+.customPanelTitle {
+	background-color: #fff!important;
+	border-bottom: none
+}
+
+.TablePanel {
+	width: 100%!important;
+	height: 75%!important;
+	padding: 0 10px;
+	overflow: scroll!important
+}
+
+.FilterPanel .sapMPanelContent {
+	background: #f3f3f3
+}
+
+.FilterPanel .customPanel header {
+	background: #eaeaea;
+	padding-bottom: 10px
+}
+
+.FilterPanel .sapMPanelWrappingDiv.sapMPanelWrappingDivExpanded {
+	border-bottom-width: 0;
+	background-color: #d4d2d2
+}
+
+.FilterPanel .sapMPanelWrappingDivTb.sapMPanelWrappingDivTbExpanded {
+	border-bottom-width: 0;
+	background-color: #d4d2d2
+}
+
+.FilterPanel .sapUiFormResGrid.sapUiFormBackgrTranslucent>div {
+	background-color: rgba(255, 255, 255, 0);
+	border-bottom: 1px solid #d3d3d3
+}
+
+.FilterPanel h1.sapMTitle span {
+    font-size: 18px;
+    color: #333333;
+    font-weight: 100;
+}
+
+.CustomFlex {
+	padding: 0 10px;
+	overflow: scroll;
+	height: 100%;
+	position: relative
+}
+
+table .sapUiIcon::before {
+	font-size: 18px
+}
+
+table .sapUiIcon.active {
+	color: #3a668b
+}
+
+table .sapUiIcon.inactive {
+	color: #eaeaea
+}
+
+.sapMListTbl th {
+	background: #95c5fa!important;
+	border-bottom: 1px solid #e5e5e5
+}
+
+.sapMTitle span {
+	font-size: 20px;
+	color: #3a668b;
+	font-weight: 700;
+}
+
+.sapUiFormResGridCont {
+	padding-bottom: 0
+}
+
+.CustomIcon.sapUiIcon {
+	position: relative;
+	cursor: default;
+	text-align: center;
+	display: inline-block;
+	vertical-align: baseline;
+	line-height: 1;
+	font-size: 3rem;
+	color: #426c90;
+	padding: 15px
+}
+
+.CustomLabel.sapMLabel {
+	color: #666;
+	font-size: .875rem;
+	font-family: "72", Arial, Helvetica, sans-serif;
+	font-weight: 400;
+	display: inline-block;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	white-space: nowrap;
+	cursor: text;
+	padding-right: 15px;
+	padding-left: 16px;
+	padding-bottom: 3px
+}
+
+.FlexPage {
+	padding: 15px;
+	background-color: #fff;
+	max-height: calc(100vh - 60px);
+}
+
+.FlexPage .sapUiCompFilterBar{
+	background-color: #f3f3f3;
+}
+
+.CustomButton.sapMBtn {
+    height: 3rem;
+    margin: 10px 10px 0 0;
+    padding: .25rem 0;
+    vertical-align: top;
+    border: none;
+    background-color: transparent
+}
+
+footer {
+	background-color: #fff
+}
+
+html.sap-desktop .sapContrast.sapMIBar.sapMFooter-CTX {
+	border: none;
+	background-color: transparent!important
+}
+
+.buttonInverted .sapMBtnDefault {
+	text-shadow: none;
+}
+
+.buttonInverted span {
+	background-color: #3a668b!important;
+	color: #fff!important;
+	font-weight: 700!important
+}
+
+.buttonInverted span .sapUiIcon::before {
+	font-size: 16px;
+	vertical-align: top
+}
+
+.buttonRegular .sapMBtnDefault {
+    text-shadow: none;
+	background-color: #fff!important;
+	color: #3a668b!important;
+	border: 1px solid #ababab!important;
+	font-weight: 700!important
+}
+
+.CustomItems {
+	border: 10px solid #eaeaea
+}
+
+#msgStrip .sapMMsgStripMessage {
+	max-height: 13rem;
+}
+
+.buttonRegularLight .sapMBtnDefault {
+	text-shadow: none;
+	background-color: #fff!important;
+	color: #3a668b!important;
+	border: 1px solid #ababab!important
+}
+
+.buttonRegular .sapMBtnIcon::before,
+.buttonRegularLight .sapMBtnIcon::before {
+	color: #3a668b!important
+}
+
+/*.sapMBtnBase .sapMBtnDefault {
+	text-shadow: none;
+	background-color: #fff!important;
+	color: #3a668b!important;
+	border: 1px solid #ababab!important
+}
+
+.sapMBtnBase .sapMBtnIcon::before {
+	color: #3a668b!important
+}
+
+.sapMBtnBase .sapMBtnDefault {
+	text-shadow: none;
+}*/
+
+.CustomNewDialog {
+	width: 40rem
+}
+
+.CustomDialogFlex {
+	padding-left: 20px;
+	padding-top: 15px
+}
+
+.sapMListTblAlternateRowColors>:nth-child(even),
+.sapMListTblAlternateRowColorsGrouped>.sapMListTblRowAlternate,
+.sapMListTblAlternateRowColorsGrouped>.sapMListTblRowAlternate+.sapMListTblSubRow {
+	background-color: #95c5fa2e
+}
+
+.customTable .sapMListTblCell {
+    padding-left: 5px;
+    padding-right: 0;
+}
+
+.customTable tr:nth-child(odd) {
+    background-color: #e9f1fa;
+}
+
+.customTable tr:nth-child(odd):hover {
+    background-color: #f0f0f0;
+}
+
+.customTable tr:focus{
+	color:blue;
+	font-weight: bold;
+	border: blue solid;
+	outline: 1px dotted blue;
+}
+
+.customTable tr:focus td span{
+	color:blue;
+	font-weight: bold;
+}
+
+.sapMDP .sapMInputValHelpInner {
+	background-color:#3a668b;
+	color: #fff;
+}
+
+.floatRight {
+	float: right;
+}
+
+.sapMPopoverFooter .sapMBtnBase .sapMBtnDefault {
+	text-shadow: none;
+}
+
+.sapMPopoverFooter .sapMBtnBase span {
+	background-color: #3a668b!important;
+	color: #fff!important;
+	font-weight: 700!important
+}
+
+.sapMPopoverFooter .sapMBtnBase span .sapUiIcon::before {
+	font-size: 16px;
+	vertical-align: top
+}
+
+.shortTable .sapMListTblRow>td{
+	padding-top: 0px;
+	padding-bottom: 0px;
+}
+
+.shortTable td .sapMBtn {
+	height: 2rem;
+}
+
+.shortTable td .sapMBtn .sapMBtnInner{
+	height: 1.5rem;
+    min-width: 1.5rem;
+}
+
+.shortTable td .sapMBtn .sapMBtnInner .sapMBtnIcon{
+    font-size: 1rem;
+    line-height: 1.375rem;
+    width: 1.375rem;
+    max-height: 1.375rem;
+}
+
+.shortTable .sapMListTblNavCol {
+	line-height:1.375rem;
+}
+
+.shortTable .sapMListTblRow{
+	height: 1rem;
+}
+/*table thead #__column0{*/
+/*	width:10px !important;*/
+/*}*/
+/*#__column0{
+	width:36px !important;
+}*/
+
+/*.shortTable thead>tr>th:nth-of-type(2) {
+	width: 100px;
+}
+
+.shortTable thead>tr>th:nth-of-type(3) {
+	width: 100px;
+}
+
+.shortTable thead>tr>th:nth-of-type(4) {
+	width: 120px;
+}
+
+.shortTable thead>tr>th:nth-of-type(5) {
+	width: 80px;
+}
+
+.shortTable thead>tr>th:nth-of-type(6) {
+	width: 80px;
+}
+
+.shortTable thead>tr>th:nth-of-type(7) {
+	width: 100px;
+}
+
+.shortTable thead>tr>th:nth-of-type(8) {
+	width: 100px;
+}
+
+.shortTable thead>tr>th:nth-of-type(9) {
+	width: 100px;
+}
+.shortTable thead>tr>th:nth-of-type(10) {
+	width: 100px;
+}
+.shortTable thead>tr>th:nth-of-type(11) {
+	width: 100px;
+}
+.shortTable thead>tr>th:nth-of-type(12) {
+	width: 100px;
+}
+.shortTable thead>tr>th:nth-of-type(14) {
+	width: 100px;
+}
+.shortTable thead>tr>th:nth-of-type(15) {
+	width: 100px;
+}
+
+.shortTable thead>tr>th:nth-of-type(16) {
+	width: 100px;
+}*/
+
+/*.noWrap td span.sapMText {
+	text-overflow: ellipsis;
+    white-space: nowrap;
+    word-wrap: normal;
+    overflow: hidden;
+}*/
+
+.overf {
+	overflow: auto;
+}
+
+.FlexPage .sapUiCompFilterBarNonPhone.sapUiRespGrid.sapUiRespGridHSpace0{
+	padding-top:0;
+	padding-bottom:0;
+}
+
+.FlexPage th>span.sapMTextBreakWord {
+	word-break: normal;
+}
+.lalaPrueba > div > div :nth-child(1){
+	width:70% !important;
+	background-color:red;
+}
+.lalaPrueba > div > div :nth-child(2){
+	width:30% !important;
+}
+
+/*.sapMLIBShowSeparator>td:focus{*/
+/*		background-color: green !important;*/
+/*}*/
+
+
+/*#__form0--Grid:nth-child(1){*/
+/*	width:70% !important;*/
+/*	background-color:red !important;*/
+/*}*/
+
+/*.pruebaDescripcion{*/
+/*	font-weight:900;*/
+
+/*}*/
+/*cambios*/
+
+.sapMListTblCell{
+	/*text-align:center !important;*/
+	text-align:left ;
+}
+.shortTable thead>tr>th:nth-of-type(4){
+	width:120px;
+}
+
+.shortTable thead>tr>th:nth-of-type(5){
+	width:120px;
+}
+.shortTable thead>tr>th:nth-of-type(7){
+	/*width:100px;*/
+}
+.shortTable thead>tr>th:nth-of-type(8){
+	width:100px;
+}
+.shortTable thead>tr>th:nth-of-type(9){
+	width:100px;
+}
+.shortTable thead>tr>th:nth-of-type(10){
+	width:100px;
+}
+.shortTable thead>tr>th:nth-of-type(11){
+	width:100px;
+}
+.shortTable thead>tr>th:nth-of-type(12){
+	width:100px;
+}
+.shortTable thead>tr>th:nth-of-type(13){
+	width:100px;
+}
+.shortTable thead>tr>th:nth-of-type(14){
+	width:100px;
+}
+.shortTable thead>tr>th:nth-of-type(15){
+	width:100px;
+    /*display:none;*/
+}
+.shortTable thead>tr>th:nth-of-type(16){
+	width:100px;
+}
+.shortTable thead>tr>th:nth-of-type(17){
+	width:100px;
+}
+

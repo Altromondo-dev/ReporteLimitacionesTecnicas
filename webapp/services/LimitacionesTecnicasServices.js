@@ -1,0 +1,1 @@
+sap.ui.define(["transener/reportelimitaciones/services/oDataServices"],function(e){"use strict";return{LoadLimitacionesTecnicas:function(i,r,s,a){if(!r)r=[];r.push(new sap.ui.model.Filter("Empresa",sap.ui.model.FilterOperator.EQ,i));var t=e.getModel();t.read("/LimitacionTecnicaSet",{filters:r,urlParameters:{},success:s,error:a})}}});
