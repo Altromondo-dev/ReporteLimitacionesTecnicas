@@ -16,7 +16,9 @@ sap.ui.define([
 		serverFilters: [],
 		onInit: function () {
 			var cUrl = this.getBaseURL(); //migracion CF
-
+			  var fs = sap.ui.getCore().getConfiguration().getFormatSettings();
+  				fs.setDatePattern("short",  "dd/MM/yy");
+ 				 fs.setDatePattern("medium", "dd/MM/yy"); // muchos DatePicker usan "medium" por defecto
 			var url = cUrl + "/destinations/SAP_Gateway/sap/opu/odata/sap/Z_SCP_OPERACIONES_SRV/";
 			var oModel = new sap.ui.model.odata.v2.ODataModel(url, {
 				defaultOperationMode: "Client",
