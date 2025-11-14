@@ -105,6 +105,8 @@ table .sapUiIcon.inactive {
 	padding: 15px;
 	background-color: #fff;
 	max-height: calc(100vh - 60px);
+	overflow: auto !important; /* muestra scroll cuando hace falta */
+
 }
 
 .FlexPage .sapUiCompFilterBar{
@@ -425,4 +427,62 @@ html.sap-desktop .sapContrast.sapMIBar.sapMFooter-CTX {
 .shortTable thead>tr>th:nth-of-type(17){
 	width:100px;
 }
+/* === Scroll horizontal para la tabla === */
+.tableXScroll {
+  overflow-x: auto;           /* muestra la barra horizontal */
+  overflow-y: hidden;         /* solo horizontal */
+  width: 100%;
+  -webkit-overflow-scrolling: touch; /* scroll suave en móviles */
+}
 
+/* Forzar ancho mínimo para que aparezca la barra */
+.tableMinWidth .sapMListTbl,
+.tableMinWidth .sapMListTblCnt {  /* fallback para algunos renderers */
+  min-width: 1800px;              /* ajustá según la cantidad de columnas */
+}
+
+/* Evitar quiebres de línea en celdas */
+.customTable .sapMText,
+.customTable .sapMLabel {
+  white-space: nowrap;
+}
+
+
+.lt-detail{
+  position: sticky;     /* se queda al fondo del área scrollable */
+  bottom: 0;
+  z-index: 1;
+  background: #f7f7f7;
+  border-top: 1px solid #d9d9d9;
+  padding: 0.75rem 1rem;
+}
+.lt-detail .sapMFT{
+  white-space: pre-wrap; /* respeta saltos de línea */
+}
+
+.tl-bottom-banner {
+  position: fixed !important;
+  left: 24px;
+  right: 24px;
+  bottom: 16px;
+  z-index: 100000;        /* bien arriba */
+  max-width: none;
+}
+
+
+/* style.css */
+.tl-banner {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 16px;
+  z-index: 10000;
+  max-width: 1200px;       /* o el ancho que prefieras */
+  margin: 0 auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.15);
+}
+.tl-banner .sapMMsgStripText {
+  white-space: pre-wrap;   /* respeta \n\n */
+  line-height: 1.4;
+}

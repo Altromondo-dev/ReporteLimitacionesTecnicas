@@ -6,8 +6,16 @@ sap.ui.define([
 	"transener/technicalLimitations/services/LimitacionesTecnicasServices",
 	"transener/technicalLimitations/services/TiposServices",
 	"sap/m/PDFViewer",
-	"sap/ui/model/json/JSONModel"
-], function (Controller, FormatHelper, AlcanceServices, EmpresaServices, LimitacionesTecnicasServices, TiposServices) {
+	"sap/ui/model/json/JSONModel",
+	"sap/m/MessageBox",        
+	"sap/m/Popover",
+    "sap/m/FormattedText",
+	 "sap/base/security/encodeXML",
+	 "sap/m/MessageToast"
+
+
+], function (Controller, FormatHelper, AlcanceServices, EmpresaServices, LimitacionesTecnicasServices, TiposServices, PDFViewer, JSONModel, MessageBox, Popover,
+  FormattedText, encodeXML, MessageToast) {
 	"use strict";
 	//comentario local
 	return Controller.extend("transener.technicalLimitations.controller.Main", {
@@ -844,35 +852,63 @@ sap.ui.define([
 			return "";
 		},
 
-		formatEquipo: function (code, arr) {
-			if (!arr) return code;
-			for (var i = 0; i < arr.length; i++) {
-				if (code === arr[i].CodigoEquipo) {
-					//what? do they want the DescEquipo maybe?
-					return arr[i].CodigoEquipo;
-				}
-			}
-			return code;
-		},
+			
+			sanitizeForCsv: function (s) {
+			return String(s || "")
+				.replace(/\u0000/g, "")        // null char invisibles
+				.replace(/\u00A0/g, " ")       // nbsp → espacio
+				.replace(/\r\n|\r|\n/g, " ")   // elimina saltos de línea (evita romper filas)
+				.replace(/"/g, "''")           // comillas → doble simple (evita cerrar el campo)
+				.replace(/;/g, ",");           // separador ; dentro del texto → coma
+			},
 
-		loadEquiposEstacion: function (codigoEstacion) {
-			var that = this;
-			this.getView().getModel().read("/EquiposSet", {
-				filters: [
-					new sap.ui.model.Filter({
-						path: "Estacion",
-						value1: codigoEstacion,
-						operator: sap.ui.model.FilterOperator.EQ
-					})
-				],
-				success: function (data) {
-					var model = that.getView().getModel("EquiposTabla");
-					var arr = model.getData().Equipos;
-					var newArr = arr.concat(data.results);
-					model.setProperty("/Equipos", newArr);
+
+			formatEquipo: function (code, arr) {
+				if (!arr) return code;
+				for (var i = 0; i < arr.length; i++) {
+					if (code === arr[i].CodigoEquipo) {
+						//what? do they want the DescEquipo maybe?
+						return arr[i].CodigoEquipo;
+					}
 				}
-			});
-		},
+				return code;
+			},
+
+			loadEquiposEstacion: function (codigoEstacion) {
+				var that = this;
+				this.getView().getModel().read("/EquiposSet", {
+					filters: [
+						new sap.ui.model.Filter({
+							path: "Estacion",
+							value1: codigoEstacion,
+							operator: sap.ui.model.FilterOperator.EQ
+						})
+					],
+					success: function (data) {
+						var model = that.getView().getModel("EquiposTabla");
+						var arr = model.getData().Equipos;
+						var newArr = arr.concat(data.results);
+						model.setProperty("/Equipos", newArr);
+					}
+				});
+			},
+
+		
+		_getDetailPopover: function () {
+  if (!this._pop) {
+    this._pop = new sap.m.Popover({
+      placement: sap.m.PlacementType.Bottom,
+      showHeader: true,
+      contentWidth: "36rem",
+      content: [ new sap.m.FormattedText({ htmlText: "" }) ]
+    });
+  }
+  return this._pop;
+},
+
+	
+
+
 
 		formatEstacion: function (code, arr) {
 			if (!arr) return code;
@@ -1053,6 +1089,7 @@ sap.ui.define([
 		//loadMotivo
 
 		onFilter: function () {
+			this._commitDatePickers();
 			this.dialogLoading.open();
 			var filters = [];
 			var localFilters = []; //only for rare things, like contains
@@ -1177,107 +1214,172 @@ sap.ui.define([
 			// this.dialogLoading.close();
 		},
 
+		_commitDatePickers: function () {
+			// Busca todos los DatePicker en la view
+			var aPickers = this.getView().findAggregatedObjects(true, function (o) {
+				return o instanceof sap.m.DatePicker;
+			});
+
+			aPickers.forEach(function (dp) {
+				// Toma lo que está escrito (aunque no haya perdido foco) y lo parsea
+				var d = dp.getDateValue(); // parsea el string actual según el formato/locale
+				if (d && isFinite(d)) {
+				dp.setDateValue(d);   // esto dispara el two-way binding y “normaliza” el valor
+				} else {
+				// si lo escrito no es válido, lo limpiamos para no romper el filtro
+				dp.setValue("");
+				dp.setDateValue(null);
+				}
+			});
+
+			// Opcional: aplica el render por las dudas
+			sap.ui.getCore().applyChanges();
+			},
+
 		onClear: function () {
 			this.getView().getModel("filterModel").setData({});
 		},
 
 		exportToCSV: function () {
-			//TODO terminar esto
-			this.byId("tablaIS").exportOdataToCSV({
+		this.byId("tablaIS").exportOdataToCSV({
+			headers: ["ID limitación", "Tipo limitación", "Alcance", "Estación", "Equipo", "Fecha inicio", "Fecha fin", "Descripción",
+		 			"Causa", "Informante", "Registrante", "Orden", "Licencia", "Fecha real fin", "Tipo solución", "Resumen solución", "Motivo",
+		 			"Plazo", "Equipo Ad", "Informante cancelación", "Registrante cancelación"],
+			properties: [
+			"Idlimitacion",
+			"Tipolimitacion",
+			{ path: "Alcance",   formatter: this.formatAlcance2, extraParams: [ this.getView().getModel("AlcancesModel").getData().AlcancesModel ] },
+			{ path: "Estacion",  formatter: jQuery.proxy(this.formatEstacion, this), extraParams: [ this.getView().getModel("Estaciones").getData().Estaciones ] },
+			{ path: "Equipo",    formatter: jQuery.proxy(this.formatEquipo,   this), extraParams: [ this.getView().getModel("EquiposTabla").getData().Equipos ] },
+			{ path: "Fechainicio", formatter: this.formatDate },
+			{ path: "Fechapfin",   formatter: this.formatDate },
 
-				// headers: ["LT_Nro", "Fecha_inicio", "Fecha_fin", "Estacion", "Equipo", "Equipoad", "Orden", "Licencia", "Tipo_solucion",
-				// 	"Resumen_solucion",
-				// 	"Alcance", "Fecha_Real_Fin", "Motivo", "Plazo", "Region", "Descripción", "Causa"
-				// ],
-				// properties: [
-				// 	"Idlimitacion", {
-				// 		path: "Fechainicio",
-				// 		formatter: this.formatDate
-				// 	}, {
-				// 		path: "Fechapfin",
-				// 		formatter: this.formatDate
-				// 	}, {
-				// 		path: "Estacion",
-				// 		formatter: jQuery.proxy(this.formatEstacion, this),
-				// 		extraParams: [this.getView().getModel("Estaciones").getData().Estaciones]
-				// 	}, {
-				// 		path: "Equipo",
-				// 		formatter: jQuery.proxy(this.formatEquipo, this),
-				// 		extraParams: [this.getView().getModel("EquiposTabla").getData().Equipos]
-				// 	},
-				// 	"Equipoad",
-				// 	"Orden",
-				// 	"Licencia", {
-				// 		path: "Tiposolucion",
-				// 		formatter: this.formatTipoSolucion
-				// 	},
-				// 	"Resumensolucion", {
-				// 		path: "Alcance",
-				// 		formatter: this.formatAlcance2,
-				// 		extraParams: [this.getView().getModel("AlcancesModel").getData().AlcancesModel]
-				// 	}, {
-				// 		path: "Fecharfin",
-				// 		formatter: this.formatDate
-				// 	}, {
-				// 		path: "Motivo",
-				// 		formatter: this.formatMotivo,
-				// 		extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
-				// 	}, {
-				// 		path: "Plazo",
-				// 		formatter: this.formatPlazo,
-				// 		extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
-				// 	}, {
-				// 		path: "Region",
-				// 		extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
-				// 	},
-				// 	"Descripcion",
-				// 	"Causa"
-				// ],
-				headers: ["ID limitación", "Tipo limitación", "Alcance", "Estación", "Equipo", "Fecha inicio", "Fecha fin", "Descripción",
-					"Causa", "Informante", "Registrante", "Orden", "Licencia", "Fecha real fin", "Tipo solución", "Resumen solución", "Motivo",
-					"Plazo", "Equipo Ad", "Informante cancelación", "Registrante cancelación"
-				],
-				properties: ["Idlimitacion", "Tipolimitacion", {
-					path: "Alcance",
-					formatter: this.formatAlcance2,
-					extraParams: [this.getView().getModel("AlcancesModel").getData().AlcancesModel]
-				}, {
-					path: "Estacion",
-					formatter: jQuery.proxy(this.formatEstacion, this),
-					extraParams: [this.getView().getModel("Estaciones").getData().Estaciones]
-				}, {
-					path: "Equipo",
-					formatter: jQuery.proxy(this.formatEquipo, this),
-					extraParams: [this.getView().getModel("EquiposTabla").getData().Equipos]
-				}, {
-					path: "Fechainicio",
-					formatter: this.formatDate
-				}, {
-					path: "Fechapfin",
-					formatter: this.formatDate
-				}, "Descripcion", "Causa", "Infnombre", "Regnombre", "Orden", "Licencia", {
-					path: "Fecharfin",
-					formatter: this.formatDate
-				}, {
-					path: "Tiposolucion",
-					formatter: this.formatTipoSolucion
-				}, "Resumensolucion", {
-					path: "Motivo",
-					formatter: this.formatMotivo,
-					extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
-				}, {
-					path: "Plazo",
-					formatter: this.formatPlazo,
-					extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
-				}, "Equipoad", "CanSupNombre", "CanJefNombre"],
+			// --- CAMBIOS: aplicar sanitize en campos largos ---
+			{ path: "Descripcion",      formatter: this.sanitizeForCsv },
+			{ path: "Causa",            formatter: this.sanitizeForCsv },
 
-				fileName: "ReportesLimitaciones.xls",
-				serverFilters: this.serverFilters.concat([
-					new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, this.empresa)
-				]),
-				clientFilters: this.localFilters
-			});
+			// Estos suelen venir “limpios”, pero por las dudas:
+			{ path: "Infnombre",        formatter: this.sanitizeForCsv },
+			{ path: "Regnombre",        formatter: this.sanitizeForCsv },
+
+			"Orden",
+			"Licencia",
+			{ path: "Fecharfin",        formatter: this.formatDate },
+			{ path: "Tiposolucion",     formatter: this.formatTipoSolucion },
+
+			{ path: "Resumensolucion",  formatter: this.sanitizeForCsv },
+
+			{ path: "Motivo",           formatter: this.formatMotivo, extraParams: [ this.getView().getModel("ReporteModel").getData().Reporte ] },
+			{ path: "Plazo",            formatter: this.formatPlazo,  extraParams: [ this.getView().getModel("ReporteModel").getData().Reporte ] },
+
+			{ path: "Equipoad",         formatter: this.sanitizeForCsv },
+			{ path: "CanSupNombre",     formatter: this.sanitizeForCsv },
+			{ path: "CanJefNombre",     formatter: this.sanitizeForCsv }
+			],
+			fileName: "ReportesLimitaciones.xls",
+			serverFilters: this.serverFilters.concat([ new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, this.empresa) ]),
+			clientFilters: this.localFilters
+		});
 		},
+
+
+		// exportToCSV: function () {
+		// 	//TODO terminar esto
+		// 	this.byId("tablaIS").exportOdataToCSV({
+
+		// 		// headers: ["LT_Nro", "Fecha_inicio", "Fecha_fin", "Estacion", "Equipo", "Equipoad", "Orden", "Licencia", "Tipo_solucion",
+		// 		// 	"Resumen_solucion",
+		// 		// 	"Alcance", "Fecha_Real_Fin", "Motivo", "Plazo", "Region", "Descripción", "Causa"
+		// 		// ],
+		// 		// properties: [
+		// 		// 	"Idlimitacion", {
+		// 		// 		path: "Fechainicio",
+		// 		// 		formatter: this.formatDate
+		// 		// 	}, {
+		// 		// 		path: "Fechapfin",
+		// 		// 		formatter: this.formatDate
+		// 		// 	}, {
+		// 		// 		path: "Estacion",
+		// 		// 		formatter: jQuery.proxy(this.formatEstacion, this),
+		// 		// 		extraParams: [this.getView().getModel("Estaciones").getData().Estaciones]
+		// 		// 	}, {
+		// 		// 		path: "Equipo",
+		// 		// 		formatter: jQuery.proxy(this.formatEquipo, this),
+		// 		// 		extraParams: [this.getView().getModel("EquiposTabla").getData().Equipos]
+		// 		// 	},
+		// 		// 	"Equipoad",
+		// 		// 	"Orden",
+		// 		// 	"Licencia", {
+		// 		// 		path: "Tiposolucion",
+		// 		// 		formatter: this.formatTipoSolucion
+		// 		// 	},
+		// 		// 	"Resumensolucion", {
+		// 		// 		path: "Alcance",
+		// 		// 		formatter: this.formatAlcance2,
+		// 		// 		extraParams: [this.getView().getModel("AlcancesModel").getData().AlcancesModel]
+		// 		// 	}, {
+		// 		// 		path: "Fecharfin",
+		// 		// 		formatter: this.formatDate
+		// 		// 	}, {
+		// 		// 		path: "Motivo",
+		// 		// 		formatter: this.formatMotivo,
+		// 		// 		extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
+		// 		// 	}, {
+		// 		// 		path: "Plazo",
+		// 		// 		formatter: this.formatPlazo,
+		// 		// 		extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
+		// 		// 	}, {
+		// 		// 		path: "Region",
+		// 		// 		extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
+		// 		// 	},
+		// 		// 	"Descripcion",
+		// 		// 	"Causa"
+		// 		// ],
+		// 		headers: ["ID limitación", "Tipo limitación", "Alcance", "Estación", "Equipo", "Fecha inicio", "Fecha fin", "Descripción",
+		// 			"Causa", "Informante", "Registrante", "Orden", "Licencia", "Fecha real fin", "Tipo solución", "Resumen solución", "Motivo",
+		// 			"Plazo", "Equipo Ad", "Informante cancelación", "Registrante cancelación"
+		// 		],
+		// 		properties: ["Idlimitacion", "Tipolimitacion", {
+		// 			path: "Alcance",
+		// 			formatter: this.formatAlcance2,
+		// 			extraParams: [this.getView().getModel("AlcancesModel").getData().AlcancesModel]
+		// 		}, {
+		// 			path: "Estacion",
+		// 			formatter: jQuery.proxy(this.formatEstacion, this),
+		// 			extraParams: [this.getView().getModel("Estaciones").getData().Estaciones]
+		// 		}, {
+		// 			path: "Equipo",
+		// 			formatter: jQuery.proxy(this.formatEquipo, this),
+		// 			extraParams: [this.getView().getModel("EquiposTabla").getData().Equipos]
+		// 		}, {
+		// 			path: "Fechainicio",
+		// 			formatter: this.formatDate
+		// 		}, {
+		// 			path: "Fechapfin",
+		// 			formatter: this.formatDate
+		// 		}, "Descripcion", "Causa", "Infnombre", "Regnombre", "Orden", "Licencia", {
+		// 			path: "Fecharfin",
+		// 			formatter: this.formatDate
+		// 		}, {
+		// 			path: "Tiposolucion",
+		// 			formatter: this.formatTipoSolucion
+		// 		}, "Resumensolucion", {
+		// 			path: "Motivo",
+		// 			formatter: this.formatMotivo,
+		// 			extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
+		// 		}, {
+		// 			path: "Plazo",
+		// 			formatter: this.formatPlazo,
+		// 			extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
+		// 		}, "Equipoad", "CanSupNombre", "CanJefNombre"],
+
+		// 		fileName: "ReportesLimitaciones.xls",
+		// 		serverFilters: this.serverFilters.concat([
+		// 			new sap.ui.model.Filter("Empresa", sap.ui.model.FilterOperator.EQ, this.empresa)
+		// 		]),
+		// 		clientFilters: this.localFilters
+		// 	});
+		// },
 
 		showMsgStrip: function (New) {
 			var oMs = sap.ui.getCore().byId("msgStrip");
@@ -1347,15 +1449,113 @@ sap.ui.define([
 			this.showMsgStrip(newValue);
 		},
 
-		onSelect: function (evt) {
-			var data = evt.getParameter("listItem").data();
-			this.createMessageStrip(data);
-			//console.log(data);
-		},
+		// onSelect: function (evt) {
+		// 	var data = evt.getParameter("listItem").data();
+		// 	this.createMessageStrip(data);
+		// 	//console.log(data);
+		// },
+		
+		// onSelect: function (evt) {
+		// var listItem = evt.getParameter("listItem");
+		// if (!listItem) { return; }
+
+		// var ctx = listItem.getBindingContext("ReporteModel");
+		// if (!ctx) { return; }
+
+		// var data = ctx.getObject() || {};
+
+		// var parts = [];
+		// if (data.Equipoad) { parts.push("Equipo adicional: " + data.Equipoad); }
+		// if (data.Descripcion) { parts.push("Descripción: " + data.Descripcion); }
+		// if (data.Causa) { parts.push("Causa: " + data.Causa); }
+		// if (data.Resumensolucion) { parts.push("Resumen solución: " + data.Resumensolucion); }
+
+		// var txt = parts.length ? parts.join("\n\n") : "Sin detalles disponibles.";
+		// var title = "LT " + (data.Idlimitacion || "");
+
+		// // Usá una de estas dos (según si importaste o no):
+		// // 1) Si importaste "sap/m/MessageBox" como MessageBox:
+		// MessageBox.information(txt, { title: title });
+
+		// },
+
+// onSelect: function (evt) {
+//   var li  = evt.getParameter("listItem");
+//   if (!li) { return; }
+
+//   var ctx  = li.getBindingContext("ReporteModel");
+//   if (!ctx) { return; }
+
+//   var data = ctx.getObject() || {};
+
+//   // Armamos texto plano con saltos de línea (MessageToast no acepta HTML)
+//   var parts = [];
+//   if (data.Equipoad)        { parts.push("Equipo adicional: " + data.Equipoad); }
+//   if (data.Descripcion)     { parts.push("Descripción: "     + data.Descripcion); }
+//   if (data.Causa)           { parts.push("Causa: "           + data.Causa); }
+//   if (data.Resumensolucion) { parts.push("Resumen solución: "+ data.Resumensolucion); }
+
+//   var body  = parts.length ? parts.join("\n\n") : "Sin detalles disponibles.";
+//   var title = "LT " + (data.Idlimitacion || "");
+
+//   MessageToast.show(title + "\n\n" + body, {
+//     duration: 10000,            // 10s (ajustá a gusto)
+//     width: "36rem",             // ancho similar al popup anterior
+//     my: "center bottom",        // dónde está “mi” ancla
+//     at: "center bottom",        // dónde se posiciona respecto a la ventana
+//     of: window,                 // contra la ventana
+//     offset: "0 -24",            // un poco arriba del borde
+//     animationTimingFunction: "ease"
+//   });
+// },
+
+onSelect: function (evt) {
+  var li = evt.getParameter("listItem");
+  if (!li) { return; }
+
+  var ctx = li.getBindingContext("ReporteModel");
+  if (!ctx) { return; }
+
+  var d = ctx.getObject() || {};
+  var parts = [];
+
+  if (d.Equipoad)        { parts.push("Equipo adicional: " + d.Equipoad); }
+  if (d.Descripcion)     { parts.push("Descripción: "     + d.Descripcion); }
+  if (d.Causa)           { parts.push("Causa: "           + d.Causa); }
+  if (d.Resumensolucion) { parts.push("Resumen solución: "+ d.Resumensolucion); }
+
+  var text = "LT " + (d.Idlimitacion || "") + "\n\n" +
+             (parts.length ? parts.join("\n\n") : "Sin detalles disponibles.");
+
+  var banner = this._getBottomBanner(); // garantiza que existe y está en DOM
+  banner.setText(text);
+  banner.setVisible(true);              // re-abrir si estaba cerrado
+  sap.ui.getCore().applyChanges();      // asegurar render
+},
+
+_getBottomBanner: function () {
+  if (!this._banner) {
+    this._banner = new sap.m.MessageStrip({
+      type: "Information",
+      showIcon: true,
+      showCloseButton: true,
+      text: "",
+      visible: false,
+      close: function () {
+        this._banner.setVisible(false);   // no destruir; solo ocultar
+      }.bind(this)
+    }).addStyleClass("tl-bottom-banner");
+
+    // ⚠️ Lo insertamos en el static area (siempre está presente)
+    this._banner.placeAt(sap.ui.getCore().getStaticAreaRef());
+  }
+  return this._banner;
+},
+
 
 		openDetail: function (evt) {
 			var data = evt.getSource().getBindingContext("ReporteModel").getObject();
 			this.pruebaPdf(data);
-		},
+		}
 	});
 });

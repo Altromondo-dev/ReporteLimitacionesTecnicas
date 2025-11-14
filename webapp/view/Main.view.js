@@ -1,5 +1,4 @@
 sap.ui.jsview("transener.technicalLimitations.view.Main", {
-
 	/** Specifies the Controller belonging to this View. 
 	 * In the case that it is not implemented, or that "null" is returned, this View does not have a Controller.
 	 * @memberOf controller.Main
@@ -19,6 +18,11 @@ sap.ui.jsview("transener.technicalLimitations.view.Main", {
 			enableScrolling: true,
 			footer: [
 				new sap.m.Bar({
+					contentLeft: [
+						new sap.m.Text({
+							text: "V2.0.28"
+						}).addStyleClass("buttonInverted")
+					],
 					contentRight: [
 						new sap.m.Button({
 							text: "Exportar",
@@ -875,8 +879,15 @@ sap.ui.jsview("transener.technicalLimitations.view.Main", {
 							}
 						}).addStyleClass("noWrap shortTable customTable"),
 						new sap.m.Panel({
-							id: oController.createId("PDetail")
-						})
+  id: oController.createId("PDetail"),
+  visible: false,                                  // arranca oculto
+  content: [
+    new sap.m.FormattedText({
+      id: oController.createId("ltDetail"),
+      htmlText: ""
+    })
+  ]
+}).addStyleClass("lt-detail")                       // estilo “pegado” abajo
 
 					]
 				}).addStyleClass("FlexPage").addEventDelegate({
