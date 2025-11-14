@@ -40,213 +40,7 @@ sap.ui.jsview("transener.technicalLimitations.view.Main", {
 								})
 							]
 						}).addStyleClass("customPanelTitle"),
-						//scroll container
-						// new sap.ui.comp.smartfilterbar.SmartFilterBar({
-						// 	visible: false,
-						// 	useDateRangeType: true,
-						// 	entitySet: "LimitacionTecnicaSet",
-						// 	id: "smartFilterBar",
-						// 	controlConfiguration: [
-						// 		new sap.ui.comp.smartfilterbar.ControlConfiguration({
-						// 			key: "Fecharfin", //nombre en metadata
-						// 			visibleInAdvancedArea: false, //visible
-						// 			label: "Fecha", //el label del campo
-						// 			index: 3, //el orden
-						// 			filterType: sap.ui.comp.smartfilterbar.FilterType.interval,
-						// 			controlType: sap.ui.comp.smartfilterbar.ControlType.date, //enum sap.ui.comp.smartfilterbar.ControlType PROBAR
-						// 			customControl: new sap.m.DatePicker({
-						// 				id: this.createId("FecharfinD")
-						// 			}) //por si no es un control default, 
-						// 			//deberia tener un ID para poder ser referenciado
-						// 		}),
-						// 		new sap.ui.comp.smartfilterbar.ControlConfiguration({
-						// 			key: "Fechainicio", //nombre en metadata
-						// 			visibleInAdvancedArea: false, //visible
-						// 			label: "Fecha Inicio", //el label del campo
-						// 			index: 3, //el orden
-						// 			filterType: sap.ui.comp.smartfilterbar.FilterType.interval,
-						// 			controlType: sap.ui.comp.smartfilterbar.ControlType.date, //enum sap.ui.comp.smartfilterbar.ControlType PROBAR
-						// 			customControl: new sap.m.DatePicker({
-						// 				id: this.createId("Fechainicio")
-						// 			}) //por si no es un control default, 
-						// 			//deberia tener un ID para poder ser referenciado
-						// 		}),
-						// 		new sap.ui.comp.smartfilterbar.ControlConfiguration({
-						// 			key: "Fechapfin", //nombre en metadata
-						// 			visibleInAdvancedArea: false, //visible
-						// 			label: "Fecha Fin", //el label del campo
-						// 			index: 3, //el orden
-						// 			filterType: sap.ui.comp.smartfilterbar.FilterType.interval,
-						// 			controlType: sap.ui.comp.smartfilterbar.ControlType.date, //enum sap.ui.comp.smartfilterbar.ControlType PROBAR
-						// 		    customControl: new sap.m.DatePicker({
-						// 				id: this.createId("FechapfinD")
-						// 			}) //por si no es un control default, 
-						// 			//deberia tener un ID para poder ser referenciado
-						// 		}),
-						// 		new sap.ui.comp.smartfilterbar.ControlConfiguration({
-						// 			key: "Equipo", //nombre en metadata
-						// 			visibleInAdvancedArea: true, //visible
-						// 			label: "Equipo", //el label del campo
-						// 			customControl: new sap.m.ComboBox({
-						// 					id: this.createId("EquipoFilter"),
-						// 					items: {
-						// 						path: "Equipos>/Equipos",
-						// 						template: new sap.ui.core.Item({
-						// 							key: "{Equipos>CodigoEquipo}",
-						// 							text: "{Equipos>CodigoEquipo} - {Equipos>DescEquipo}"
-						// 						})
-						// 					},
-						// 					selectedKey: "{filterModel>/Equipo}"
-						// 				}) //por si no es un control default, 
-						// 				//deberia tener un ID para poder ser referenciado
-						// 		}),
-						// 		new sap.ui.comp.smartfilterbar.ControlConfiguration({
-						// 			key: "Estacion", //nombre en metadata
-						// 			visibleInAdvancedArea: true, //visible
-						// 			label: "Estacion", //el label del campo tenia "Equipo"
-						// 			customControl: new sap.m.ComboBox({
-						// 					id: this.createId("EstacionFilter"),
-						// 					items: {
-						// 						path: "Estaciones>/Estaciones",
-						// 						template: new sap.ui.core.Item({
-						// 							key: "{Estaciones>Estacion}",
-						// 							text: "{Estaciones>Codigo} - {Estaciones>Descripcion}"
-						// 						})
-						// 					},
-						// 					selectedKey: "{filterModel>/Estacion}",
-						// 					change: jQuery.proxy(oController.onEstacionSelected, oController)
-						// 				}) //por si no es un control default, 
-						// 				//deberia tener un ID para poder ser referenciado
-						// 		})
-						// 	]
-						// }),
-						// new sap.ui.comp.smarttable.SmartTable({
-						// 	beforeRebindTable: jQuery.proxy(oController.onSearch, oController),
-						// 	ignoredFields: "Infnombre,Firmainf,Regnombre,Firmareg",
-						// 	initiallyVisibleFields: "Empresa,Estacion,Resumensolucion,Idlimitacion," +
-						// 		"Orden,Licencia,Tipolimitacion,Alcance,Fecharfin,Tiposolucion,Equipo,Fechainicio,Fechapfin,Descripcion,Causa",
-						// 	entitySet: "LimitacionTecnicaSet",
-						// 	smartFilterId: "smartFilterBar",
-						// 	items: [
-						// 		new sap.m.Table({
-						// 			visible: false,
-						// 			fixedLayout: false,
-						// 			sticky: [sap.m.Sticky.ColumnHeaders],
-						// 			layoutData: new sap.m.FlexItemData({
-						// 				styleClass: "overf"
-						// 			}),
-						// 			alternateRowColors: true,
-						// 			columns: [
-						// 				new sap.m.Column({
-						// 					//width:"90px",
-						// 					header: new sap.m.Text({
-						// 						text: "Estacion"
-						// 					}),
-						// 					customData: new sap.ui.core.CustomData({
-						// 						key: "p13nData",
-						// 						value: {
-						// 							columnKey: "Estacion", //columnKey: "Fechahora"9
-						// 							columnIndex: 1,
-						// 							leadingProperty: "Estacion"
-						// 						}
-						// 					})
-						// 				}),
-						// 				new sap.m.Column({
-						// 					//width:"90px",
-						// 					header: new sap.m.Text({
-						// 						text: "Equipo"
-						// 					}),
-						// 					customData: new sap.ui.core.CustomData({
-						// 						key: "p13nData",
-						// 						value: {
-						// 							columnKey: "Equipo", //columnKey: "Fechahora"9
-						// 							columnIndex: 10,
-						// 							leadingProperty: "Equipo"
-						// 						}
-						// 					})
-						// 				}),
-						// 				new sap.m.Column({
-						// 					//width:"120px",
-						// 					header: new sap.m.Text({
-						// 						text: "Fecha"
-						// 					}),
-						// 					customData: new sap.ui.core.CustomData({
-						// 						key: "p13nData",
-						// 						value: {
-						// 							columnKey: "Fecharfin", //columnKey: "Fechahora"9
-						// 							columnIndex: 8,
-						// 							leadingProperty: "Fecharfin"
-						// 						}
-						// 					})
-						// 				}),
-						// 				new sap.m.Column({
-						// 					width: "90px",
-						// 					header: new sap.m.Text({
-						// 						text: "Fecha Inicio"
-						// 					}),
-						// 					customData: new sap.ui.core.CustomData({
-						// 						key: "p13nData",
-						// 						value: {
-						// 							columnKey: "Fechainicio", //columnKey: "Fechahora"9
-						// 							columnIndex: 11,
-						// 							leadingProperty: "Fechainicio"
-						// 						}
-						// 					})
-						// 				}),
-						// 				new sap.m.Column({
-						// 					//width:"90px",
-						// 					header: new sap.m.Text({
-						// 						text: "Fecha Fin"
-						// 					}),
-						// 					customData: new sap.ui.core.CustomData({
-						// 						key: "p13nData",
-						// 						value: {
-						// 							columnKey: "Fechapfin", //columnKey: "Fechahora"9
-						// 							columnIndex: 12,
-						// 							leadingProperty: "Fechapfin"
-						// 						}
-						// 					})
-						// 				})
-						// 			],
-						// 			items: [
-						// 				new sap.m.ColumnListItem({
-						// 					cells: [
-						// 						new sap.m.Text({
-						// 							text: {
-						// 								parts: ["Estacion", "Estaciones>/Estaciones"],
-						// 								formatter: oController.formatEstacion
-						// 							}
-						// 						}),
-						// 						new sap.m.Text({
-						// 							text: {
-						// 								parts: ["Equipo"],
-						// 								formatter: oController.formatEquipo
-						// 							}
-						// 						}),
-						// 						new sap.m.Text({
-						// 							text: {
-						// 								path: "Fecharfin",
-						// 								formatter: oController.formatDateTime
-						// 							}
-						// 						}),
-						// 						new sap.m.Text({
-						// 							text: {
-						// 								path: "Fechainicio",
-						// 								formatter: oController.formatDateTime
-						// 							}
-						// 						}),
-						// 						new sap.m.Text({
-						// 							text: {
-						// 								path: "Fechapfin",
-						// 								formatter: oController.formatDateTime
-						// 							}
-						// 						})
-						// 					]
-						// 				})
-						// 			]
-						// 		}).addStyleClass("noWrap shortTable customTable")
-						// 	]
-						// }),
+
 						new sap.m.Panel({
 							headerText: "{i18n>Filtrar}",
 							headerToolbar: new sap.m.Toolbar({
@@ -270,54 +64,54 @@ sap.ui.jsview("transener.technicalLimitations.view.Main", {
 									labelSpan: "L2 M3 S6",
 									fieldSpan: "L2 M3 S6",
 									customFilters: [{
-											label: "Fecha Real Fin Desde",
-											control: new sap.m.DatePicker({
+										label: "Fecha Real Fin Desde",
+										control: new sap.m.DatePicker({
 
-												dateValue: "{filterModel>/FecharfinFrom}"
-											})
-										}, {
-											label: "Fecha Inicio Desde",
-											control: new sap.m.DatePicker({
+											dateValue: "{filterModel>/FecharfinFrom}"
+										})
+									}, {
+										label: "Fecha Inicio Desde",
+										control: new sap.m.DatePicker({
 
-												dateValue: "{filterModel>/FechainicioFrom}"
-											})
-										}, {
-											label: "Fecha Prevista Desde",
-											control: new sap.m.DatePicker({
+											dateValue: "{filterModel>/FechainicioFrom}"
+										})
+									}, {
+										label: "Fecha Prevista Desde",
+										control: new sap.m.DatePicker({
 
-												dateValue: "{filterModel>/FechapfinFrom}"
-											})
-										}, {
-											label: "Fecha Real Fin Hasta",
-											control: new sap.m.DatePicker({
+											dateValue: "{filterModel>/FechapfinFrom}"
+										})
+									}, {
+										label: "Fecha Real Fin Hasta",
+										control: new sap.m.DatePicker({
 
-												dateValue: "{filterModel>/FecharfinTo}"
-											})
-										}, {
-											label: "Fecha Inicio Hasta",
-											control: new sap.m.DatePicker({
+											dateValue: "{filterModel>/FecharfinTo}"
+										})
+									}, {
+										label: "Fecha Inicio Hasta",
+										control: new sap.m.DatePicker({
 
-												dateValue: "{filterModel>/FechainicioTo}"
-											})
-										}, {
-											label: "Fecha Prevista Hasta",
-											control: new sap.m.DatePicker({
+											dateValue: "{filterModel>/FechainicioTo}"
+										})
+									}, {
+										label: "Fecha Prevista Hasta",
+										control: new sap.m.DatePicker({
 
-												dateValue: "{filterModel>/FechapfinTo}"
-											})
-										}, {
-											label: "",
-											control: new sap.m.CheckBox({
-												text: "Vigente",
-												selected: "{filterModel>/Vigente}"
-											})
-										}, {
-											label: "",
-											control: new sap.m.CheckBox({
-												text: "Cerrada",
-												selected: "{filterModel>/Cerrada}"
-											})
-										}
+											dateValue: "{filterModel>/FechapfinTo}"
+										})
+									}, {
+										label: "",
+										control: new sap.m.CheckBox({
+											text: "Vigente",
+											selected: "{filterModel>/Vigente}"
+										})
+									}, {
+										label: "",
+										control: new sap.m.CheckBox({
+											text: "Cerrada",
+											selected: "{filterModel>/Cerrada}"
+										})
+									}
 
 										//{
 										// 	displayFormat: "dd/MM/yyyy",
@@ -567,313 +361,320 @@ sap.ui.jsview("transener.technicalLimitations.view.Main", {
 								})
 							]
 						}).addStyleClass("FilterPanel"),
-						new is.Table({
-							//visible: false,
-							id: oController.createId("tablaIS"),
-							itemPress: [oController.onSelect, oController],
-							fixedLayout: false,
-							// layoutData: new sap.m.FlexItemData({
-							// 	styleClass: "overf"
-							// }),
-							rowCustomData: [
-								new sap.ui.core.CustomData({
-									key: "Descripcion",
-									value: "{ReporteModel>Descripcion}"
-								}),
-								new sap.ui.core.CustomData({
-									key: "DescMotivo",
-									value: "{ReporteModel>DescMotivo}"
-								}),
-								new sap.ui.core.CustomData({
-									key: "DescPlazo",
-									value: "{ReporteModel>DescPlazo}"
-								}),
-								new sap.ui.core.CustomData({
-									key: "Causa",
-									value: "{ReporteModel>Causa}"
-								}),
-								new sap.ui.core.CustomData({
-									key: "Resumensolucion",
-									value: "{ReporteModel>Resumensolucion}"
-								}),
-								new sap.ui.core.CustomData({
-									key: "Equipoad",
-									value: "{ReporteModel>Equipoad}"
-								})
-							],
-							dataPath: "OperacionesModel>/LimitacionTecnica",
-							modelPath: "ReporteModel>/Reportes",
-							columnOptions: {
-								Firmareg: {
-									create: false
-								},
-								Regnombre: {
-									create: false
-								},
-								Firmainf: {
-									create: false
-								},
-								Infnombre: {
-									create: false
-								},
-								CanSupNombre: {
-									create: false
-								},
-								CanJefNombre: {
-									create: false
-								},
-								FirmaCanJef: {
-									create: false
-								},
-								FirmaCanSup: {
-									create: false
-								},
-								Plazo: {
-									create: false, //TODO remover para agregarlo
-									order: 11
-										// 	create: false
-								},
-								Motivo: {
-									create: false, //TODO remover para agregarlo
-									order: 11
-										// 	create: false
-								},
-								Descripcion: {
-									//create: false
-									order: 16
-								},
-								Causa: {
-									create: false
-								},
-								Tipolimitacion: {
-									create: false
-								},
-								Empresa: {
-									create: false
-								},
-								Sociedad: {
-									create: false
-								},
-								Equipoad: {
-									//create: false
-									order: 15,
-									label: "Equipo Adicionales"
-								},
-								Estacion: {
-									order: 4
-								},
-								Region: {
-									create: false, //TODO remover para agregarlo
-									order: 12
-								},
-								Resumensolucion: {
-									create: false,
-									order: 9,
-									label: "Resumen solucion"
-								},
-								Idlimitacion: {
-									order: 1,
-									label: "LT Nro"
-								},
-								Orden: {
-									create: false, //TODO remover para agregarlo
-									order: 6
-								},
-								Licencia: {
-									create: false, //TODO remover para agregarlo
-									order: 7
-								},
-								Alcance: {
-									create: false, //TODO remover para agregarlo
-									order: 10
-								},
-								Fecharfin: {
-									order: 3,
-									label: "Fecha Real Fin"
-								},
-								Tiposolucion: {
-									create: false, //TODO remover para agregarlo
-									order: 8,
-									label: "Tipo solucion"
-								},
-								Equipo: {
-									order: 5
-								},
-								Fechainicio: {
-									order: 2,
-									label: "Fecha Inicio"
-								},
-								Fechapfin: {
-									create: false, //TODO remover para agregarlo
-									order: 3,
-									label: "Fecha Prevista Fin",
-								},
-								DescMotivo: {
-									custom: new sap.m.Column({
-										visible:false,
-										header: new sap.m.Text({
-											text: "Descripción Motivo",
-											width: "125px"
+						new sap.m.ScrollContainer({
+							height: "400px",   
+							vertical: true,
+							horizontal: false,
+							content: [
+								new is.Table({
+									//visible: false,
+									id: oController.createId("tablaIS"),
+									itemPress: [oController.onSelect, oController],
+									fixedLayout: false,
+									// layoutData: new sap.m.FlexItemData({
+									// 	styleClass: "overf"
+									// }),
+									rowCustomData: [
+										new sap.ui.core.CustomData({
+											key: "Descripcion",
+											value: "{ReporteModel>Descripcion}"
+										}),
+										new sap.ui.core.CustomData({
+											key: "DescMotivo",
+											value: "{ReporteModel>DescMotivo}"
+										}),
+										new sap.ui.core.CustomData({
+											key: "DescPlazo",
+											value: "{ReporteModel>DescPlazo}"
+										}),
+										new sap.ui.core.CustomData({
+											key: "Causa",
+											value: "{ReporteModel>Causa}"
+										}),
+										new sap.ui.core.CustomData({
+											key: "Resumensolucion",
+											value: "{ReporteModel>Resumensolucion}"
+										}),
+										new sap.ui.core.CustomData({
+											key: "Equipoad",
+											value: "{ReporteModel>Equipoad}"
 										})
-									})
-								},
-								DescPlazo: {
-									custom: new sap.m.Column({
-										visible:false,
-										header: new sap.m.Text({
-											text: "Descripción Plazo",
-											width: "125px"
-										})
-									})
-								},
-								Buttons: {
-									custom: new sap.m.Column({
-										header: new sap.m.Text({
-											text: "Ver",
-											width: "28px",
-										})
-									})
-								}
-
-							},
-							cellOptions: {
-								DescMotivo: {
-									custom: new sap.m.Text({
-										text: "{ReporteModel>DescMotivo}"
-									})
-
-								},
-								DescPlazo: {
-									custom: new sap.m.Text({
-										text: "{ReporteModel>DescPlazo}"
-									})
-
-								},
-								Buttons: {
-									custom: new sap.ui.core.Icon({
-										press: oController.openDetail.bind(oController),
-										src: "sap-icon://show"
-									})
-								},
-								Alcance: {
-									text: {
-										parts: ["ReporteModel>Alcance", "AlcancesModel>/AlcancesModel"],
-										//formatter: oController.formatAlcance
-										formatter: function (data) {
-											if (data == 1) return "Individual";
-											if (data == 2) return "Global";
-											return "";
+									],
+									dataPath: "OperacionesModel>/LimitacionTecnica",
+									modelPath: "ReporteModel>/Reportes",
+									columnOptions: {
+										Firmareg: {
+											create: false
+										},
+										Regnombre: {
+											create: false
+										},
+										Firmainf: {
+											create: false
+										},
+										Infnombre: {
+											create: false
+										},
+										CanSupNombre: {
+											create: false
+										},
+										CanJefNombre: {
+											create: false
+										},
+										FirmaCanJef: {
+											create: false
+										},
+										FirmaCanSup: {
+											create: false
+										},
+										Plazo: {
+											create: false, //TODO remover para agregarlo
+											order: 11
+											// 	create: false
+										},
+										Motivo: {
+											create: false, //TODO remover para agregarlo
+											order: 11
+											// 	create: false
+										},
+										Descripcion: {
+											//create: false
+											order: 16
+										},
+										Causa: {
+											create: false
+										},
+										Tipolimitacion: {
+											create: false
+										},
+										Empresa: {
+											create: false
+										},
+										Sociedad: {
+											create: false
+										},
+										Equipoad: {
+											//create: false
+											order: 15,
+											label: "Equipo Adicionales"
+										},
+										Estacion: {
+											order: 4
+										},
+										Region: {
+											create: false, //TODO remover para agregarlo
+											order: 12
+										},
+										Resumensolucion: {
+											create: false,
+											order: 9,
+											label: "Resumen solucion"
+										},
+										Idlimitacion: {
+											order: 1,
+											label: "LT Nro"
+										},
+										Orden: {
+											create: false, //TODO remover para agregarlo
+											order: 6
+										},
+										Licencia: {
+											create: false, //TODO remover para agregarlo
+											order: 7
+										},
+										Alcance: {
+											create: false, //TODO remover para agregarlo
+											order: 10
+										},
+										Fecharfin: {
+											order: 3,
+											label: "Fecha Real Fin"
+										},
+										Tiposolucion: {
+											create: false, //TODO remover para agregarlo
+											order: 8,
+											label: "Tipo solucion"
+										},
+										Equipo: {
+											order: 5
+										},
+										Fechainicio: {
+											order: 2,
+											label: "Fecha Inicio"
+										},
+										Fechapfin: {
+											create: false, //TODO remover para agregarlo
+											order: 3,
+											label: "Fecha Prevista Fin",
+										},
+										DescMotivo: {
+											custom: new sap.m.Column({
+												visible: false,
+												header: new sap.m.Text({
+													text: "Descripción Motivo",
+													width: "125px"
+												})
+											})
+										},
+										DescPlazo: {
+											custom: new sap.m.Column({
+												visible: false,
+												header: new sap.m.Text({
+													text: "Descripción Plazo",
+													width: "125px"
+												})
+											})
+										},
+										Buttons: {
+											custom: new sap.m.Column({
+												header: new sap.m.Text({
+													text: "Ver",
+													width: "28px",
+												})
+											})
 										}
-									}
-								},
-								Fechapfin: {
-									text: {
-										path: "ReporteModel>Fechapfin",
-										formatter: oController.formatDate
-									}
-								},
-								Fechainicio: {
-									text: {
-										path: "ReporteModel>Fechainicio",
-										formatter: oController.formatDate
-									}
-								},
-								Fecharfin: {
-									text: {
-										path: "ReporteModel>Fecharfin",
-										formatter: oController.formatDate
-									}
-								},
-								Equipo: {
-									text: {
-										parts: ["ReporteModel>Equipo", "EquiposTabla>/Equipos"],
-										formatter: oController.formatEquipo
 
-									}
-								},
-								Estacion: {
-									text: {
-										parts: ["ReporteModel>Estacion", "Estaciones>/Estaciones"],
-										//path: "ReporteModel>Estacion",
-										formatter: $.proxy(oController.formatEstacion, oController)
 									},
-									width: "65px",
-									wrapping: false,
-								},
-								Tiposolucion: {
-									text: {
-										path: "ReporteModel>Tiposolucion",
-										formatter: function (data) {
-											if (data == 1) return "Definitivas";
-											if (data == 2) return "Provisorias";
-											return "";
-										}
-									}
-								},
-								Plazo: {
-									text: {
-										//	parts: ["ReporteModel>Plazo", "Estaciones>/Plazo"],
-										path: "ReporteModel>Plazo",
-										formatter: oController.formatPlazo
-											//formatter: $.proxy(oController.formatEstacion, oController)
-									}
-								},
-								Region: {
-									text: {
-										path: "ReporteModel>Region"
-									}
-								},
-								Motivo: {
-									text: {
-										//parts: ["ReporteModel>Motivo", "Estaciones>/Motivo"],
-										path: "ReporteModel>Motivo",
-										formatter: oController.formatMotivo
-											//ormatter: oController.formatMotivo
-											//formatter: $.proxy(oController.formatEstacion, oController)
-									}
-								},
-								Descripcion: {
-									text: {
-										path: "ReporteModel>Descripcion"
-									},
-									width: "650px",
-									wrapping: false,
-								},
-								//Como prueba en Realidad lo que va es Region
-								Orden: {
-									text: {
-										//parts: ["ReporteModel>Motivo", "Estaciones>/Motivo"],
-										//path: "ReporteModel>Motivo"
-										path: "ReporteModel>Orden",
-										formatter: function (num) {
-											if (num === "0000000000") {
-												return "";
+									cellOptions: {
+										DescMotivo: {
+											custom: new sap.m.Text({
+												text: "{ReporteModel>DescMotivo}"
+											})
+
+										},
+										DescPlazo: {
+											custom: new sap.m.Text({
+												text: "{ReporteModel>DescPlazo}"
+											})
+
+										},
+										Buttons: {
+											custom: new sap.ui.core.Icon({
+												press: oController.openDetail.bind(oController),
+												src: "sap-icon://show"
+											})
+										},
+										Alcance: {
+											text: {
+												parts: ["ReporteModel>Alcance", "AlcancesModel>/AlcancesModel"],
+												//formatter: oController.formatAlcance
+												formatter: function (data) {
+													if (data == 1) return "Individual";
+													if (data == 2) return "Global";
+													return "";
+												}
 											}
-											return num;
-										}
-									}
-								},
-								Licencia: {
-									text: {
-										path: "ReporteModel>Licencia",
-										formatter: function (num) {
-											if (num === "0000000000") {
-												return "";
+										},
+										Fechapfin: {
+											text: {
+												path: "ReporteModel>Fechapfin",
+												formatter: oController.formatDate
 											}
-											return num;
-										}
-									}
-								},
-								Equipoad: {
-									text: {
-										path: "ReporteModel>Equipoad"
-									},
-									width: "120px",
-									wrapping: false,
-								}
+										},
+										Fechainicio: {
+											text: {
+												path: "ReporteModel>Fechainicio",
+												formatter: oController.formatDate
+											}
+										},
+										Fecharfin: {
+											text: {
+												path: "ReporteModel>Fecharfin",
+												formatter: oController.formatDate
+											}
+										},
+										Equipo: {
+											text: {
+												parts: ["ReporteModel>Equipo", "EquiposTabla>/Equipos"],
+												formatter: oController.formatEquipo
 
-							}
-						}).addStyleClass("noWrap shortTable customTable"),
+											}
+										},
+										Estacion: {
+											text: {
+												parts: ["ReporteModel>Estacion", "Estaciones>/Estaciones"],
+												//path: "ReporteModel>Estacion",
+												formatter: $.proxy(oController.formatEstacion, oController)
+											},
+											width: "65px",
+											wrapping: false,
+										},
+										Tiposolucion: {
+											text: {
+												path: "ReporteModel>Tiposolucion",
+												formatter: function (data) {
+													if (data == 1) return "Definitivas";
+													if (data == 2) return "Provisorias";
+													return "";
+												}
+											}
+										},
+										Plazo: {
+											text: {
+												//	parts: ["ReporteModel>Plazo", "Estaciones>/Plazo"],
+												path: "ReporteModel>Plazo",
+												formatter: oController.formatPlazo
+												//formatter: $.proxy(oController.formatEstacion, oController)
+											}
+										},
+										Region: {
+											text: {
+												path: "ReporteModel>Region"
+											}
+										},
+										Motivo: {
+											text: {
+												//parts: ["ReporteModel>Motivo", "Estaciones>/Motivo"],
+												path: "ReporteModel>Motivo",
+												formatter: oController.formatMotivo
+												//ormatter: oController.formatMotivo
+												//formatter: $.proxy(oController.formatEstacion, oController)
+											}
+										},
+										Descripcion: {
+											text: {
+												path: "ReporteModel>Descripcion"
+											},
+											width: "650px",
+											wrapping: false,
+										},
+										//Como prueba en Realidad lo que va es Region
+										Orden: {
+											text: {
+												//parts: ["ReporteModel>Motivo", "Estaciones>/Motivo"],
+												//path: "ReporteModel>Motivo"
+												path: "ReporteModel>Orden",
+												formatter: function (num) {
+													if (num === "0000000000") {
+														return "";
+													}
+													return num;
+												}
+											}
+										},
+										Licencia: {
+											text: {
+												path: "ReporteModel>Licencia",
+												formatter: function (num) {
+													if (num === "0000000000") {
+														return "";
+													}
+													return num;
+												}
+											}
+										},
+										Equipoad: {
+											text: {
+												path: "ReporteModel>Equipoad"
+											},
+											width: "120px",
+											wrapping: false,
+										}
+
+									}
+								}).addStyleClass("noWrap shortTable customTable"),
+							]
+						}),
 						new sap.m.Panel({
 							id: oController.createId("PDetail")
 						})
@@ -891,7 +692,7 @@ sap.ui.jsview("transener.technicalLimitations.view.Main", {
 						if (Descripcion) Descripcion = "<b>Descripción:</b>" + Descripcion + "\n\r";
 						if (Causa) Causa = "<b>Causa:</b> " + Causa + "\n\r";
 						if (Resumensolucion) Resumensolucion = "<b>Resumen Solucion:</b>" + Resumensolucion + "\n\r";
-
+	
 						newValue = Descripcion + Causa + Resumensolucion;
 						newValue = newValue.substring(0, newValue.length - 4);
 						oController.showMsgStrip(newValue);*/
