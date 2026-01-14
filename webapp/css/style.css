@@ -263,8 +263,8 @@ html.sap-desktop .sapContrast.sapMIBar.sapMFooter-CTX {
 
 .appVersion {
 	color: #666;
-	font-size: 12px;
-	margin-right: 8px;
+	font-size: 14px;
+	padding: 10px 10px 0px 0px;
 	align-self: center;
 }
 
