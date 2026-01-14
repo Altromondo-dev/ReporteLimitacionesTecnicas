@@ -14,19 +14,31 @@ sap.ui.jsview("transener.technicalLimitations.view.Main", {
 	 */
 	/* global is */
 	createContent: function (oController) {
-		var oPage = new sap.m.Page({
-			showHeader: false,
-			enableScrolling: true,
-			footer: [
-				new sap.m.Bar({
-					contentRight: [
+		var tableFooter = new sap.m.VBox({
+			id: oController.createId("tableFooter"),
+			items: [
+				new sap.m.HBox({
+					justifyContent: sap.m.FlexJustifyContent.End,
+					items: [
+						new sap.m.Text({
+							text: "v1.0.10"
+						}).addStyleClass("appVersion"),
 						new sap.m.Button({
 							text: "Exportar",
 							press: [oController.exportToCSV, oController]
 						}).addStyleClass("buttonInverted")
 					]
+				}).addStyleClass("footerExport"),
+				new sap.m.Panel({
+					id: oController.createId("PDetail")
 				})
-			],
+			]
+		}).addStyleClass("tableStickyFooter");
+
+		var oPage = new sap.m.Page({
+			id: oController.createId("mainPage"),
+			showHeader: false,
+			enableScrolling: false,
 			content: [
 				new sap.m.FlexBox({
 					fitContainer: true,
@@ -42,6 +54,7 @@ sap.ui.jsview("transener.technicalLimitations.view.Main", {
 						}).addStyleClass("customPanelTitle"),
 
 						new sap.m.Panel({
+							id: oController.createId("filterPanel"),
 							headerText: "{i18n>Filtrar}",
 							headerToolbar: new sap.m.Toolbar({
 								content: [

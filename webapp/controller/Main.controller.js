@@ -16,9 +16,9 @@ sap.ui.define([
 		serverFilters: [],
 		onInit: function () {
 			var cUrl = this.getBaseURL(); //migracion CF
-			  var fs = sap.ui.getCore().getConfiguration().getFormatSettings();
-  				fs.setDatePattern("short",  "dd/MM/yy");
- 				 fs.setDatePattern("medium", "dd/MM/yy"); // muchos DatePicker usan "medium" por defecto
+			var fs = sap.ui.getCore().getConfiguration().getFormatSettings();
+			fs.setDatePattern("short", "dd/MM/yy");
+			fs.setDatePattern("medium", "dd/MM/yy"); // muchos DatePicker usan "medium" por defecto
 			var url = cUrl + "/destinations/SAP_Gateway/sap/opu/odata/sap/Z_SCP_OPERACIONES_SRV/";
 			var oModel = new sap.ui.model.odata.v2.ODataModel(url, {
 				defaultOperationMode: "Client",
@@ -53,25 +53,29 @@ sap.ui.define([
 
 		},
 
-		//INI migracion CF
-		getBaseURL: function () { 
-            var appId  = this.getOwnerComponent().getManifestEntry("/sap.app/id"); 
+		onAfterRendering: function () {
+			this._setupTableScrollSync();
+		},
 
-            var appPath = appId.replaceAll(".", "/"); 
-            var appModulePath = jQuery.sap.getModulePath(appPath); 
-             
-            var jsonModel = sap.ui.getCore().getModel("appCurrentInfo"); 
-            //checks if the model exists 
-            if (!jsonModel) { 
-                jsonModel = new sap.ui.model.json.JSONModel(); 
-                jsonModel.setSizeLimit(9999); 
-                jsonModel.appUrl = appModulePath; 
-                sap.ui.getCore().setModel(jsonModel, "appCurrentInfo"); 
-                //initilializing = appModulePath;  
-                jsonModel.setData({}); 
-            } 
-            return appModulePath;
-        }, 
+		//INI migracion CF
+		getBaseURL: function () {
+			var appId = this.getOwnerComponent().getManifestEntry("/sap.app/id");
+
+			var appPath = appId.replaceAll(".", "/");
+			var appModulePath = jQuery.sap.getModulePath(appPath);
+
+			var jsonModel = sap.ui.getCore().getModel("appCurrentInfo");
+			//checks if the model exists 
+			if (!jsonModel) {
+				jsonModel = new sap.ui.model.json.JSONModel();
+				jsonModel.setSizeLimit(9999);
+				jsonModel.appUrl = appModulePath;
+				sap.ui.getCore().setModel(jsonModel, "appCurrentInfo");
+				//initilializing = appModulePath;  
+				jsonModel.setData({});
+			}
+			return appModulePath;
+		},
 		//FIN migracion CF
 
 		loadFiltersMotivos: function () {
@@ -245,7 +249,7 @@ sap.ui.define([
 			if (window.define) define.amd = temp;
 			/*jQuery.sap.registerModulePath("index", "https://unpkg.com/jspdf-autotable@3.0.4/dist/");
 			jQuery.sap.require({
-			    modName: "index.jspdf",
+				modName: "index.jspdf",
 				type: "min"
 			});*/
 			//595 × 842(a4)
@@ -385,28 +389,28 @@ sap.ui.define([
 			//Eze cambio
 			drawHorizontalLine(doc, height + 40);
 			heightCancel = height + 5;
-			
+
 			//Modificación Doc Limitación Técnica
 			height = height + 15;
 			this.fontStyleB(doc);
 			doc.text(25, height, "Motivo: ");
 			this.fontStyle(doc);
 			doc.text(300, height, oData["DescMotivo"]);
-			
+
 			height = height + 15;
 			this.fontStyleB(doc);
 			doc.text(25, height, "Plazo: ");
 			this.fontStyle(doc);
 			doc.text(300, height, oData["DescPlazo"]);
-			
-			
+
+
 
 			/*height = height + 20; Eze cambio*/
 			height = height + 30;
 			this.fontStyleB(doc);
-			
-			
-			
+
+
+
 
 			doc.text(25, height, "DESCRIPCIÓN DE LA LIMITACIÓN TÉCNICA:");
 			drawHorizontalLine(doc, height);
@@ -568,7 +572,7 @@ sap.ui.define([
 		},
 		crearPdf: function (oEvent) {
 			var sUrl = "http://www.transener.com.ar/wp-content/uploads/2018/06/Transener-logo-1.png"
-				//this.getDataUri(sUrl, $.proxy(this.pruebaPdf, this), oEvent);
+			//this.getDataUri(sUrl, $.proxy(this.pruebaPdf, this), oEvent);
 
 		},
 		createRegionModel: function (data, that) {
@@ -745,7 +749,7 @@ sap.ui.define([
 			return nuevoArray;
 		},
 
-		onErrorTipos: function () {},
+		onErrorTipos: function () { },
 
 		loadAlcance: function () {
 			var that = this;
@@ -779,12 +783,49 @@ sap.ui.define([
 				}
 			});
 		},
+		// onEstacionSelected: function (evt) {
+		// 	var that = this;
+		// 	var estacion = this.ensureEstacionKey(evt.getSource().getSelectedKey());
+		// 	if (!estacion) {
+		// 		return;
+		// 	}
+		// 	this.getView().getModel().read("/EquiposSet", {
+		// 		filters: [
+		// 			new sap.ui.model.Filter({
+		// 				path: "Estacion",
+		// 				value1: estacion,
+		// 				operator: sap.ui.model.FilterOperator.EQ
+		// 			})
+		// 		],
+		// 		success: function (data) {
+		// 			var oModel = new sap.ui.model.json.JSONModel({
+		// 				Equipos: data.results
+		// 			});
+		// 			that.getView().setModel(oModel, "Equipos");
+		// 		}
+		// 	});
+		// },
 		onEstacionSelected: function (evt) {
 			var that = this;
-			var estacion = evt.getSource().getSelectedKey();
-			if (!estacion) {
-				return;
+
+			var oCombo = evt.getSource();
+			var estacion = oCombo.getSelectedKey();
+			if (!estacion) return;
+
+			var oItem = oCombo.getSelectedItem();
+			var codEstacion = "";
+			if (oItem) {
+				var oCtx = oItem.getBindingContext("Estaciones");
+				if (oCtx) {
+					var oObj = oCtx.getObject() || {};
+					codEstacion = oObj.Codigo || "";
+				}
 			}
+
+			that.CodEstacion = codEstacion; // ✅ variable en el controller
+			// o si preferís en un modelo:
+			that.getView().getModel("filterModel").setProperty("/CodEstacion", codEstacion);
+
 			this.getView().getModel().read("/EquiposSet", {
 				filters: [
 					new sap.ui.model.Filter({
@@ -801,15 +842,13 @@ sap.ui.define([
 				}
 			});
 		},
+
 		onSearch: function (evt) {
 			var filters = evt.getParameters().bindingParams.filters;
 			var values = this.getView().getModel("filterModel").getData();
-			if (values.Estacion) {
-				filters.push(new sap.ui.model.Filter({
-					path: "Estacion",
-					operator: sap.ui.model.FilterOperator.EQ,
-					value1: values.Estacion
-				}));
+			var estacionFilter = this.buildEstacionFilter(values.Estacion);
+			if (estacionFilter) {
+				filters.push(estacionFilter);
 			}
 			if (values.Equipo) {
 				filters.push(new sap.ui.model.Filter({
@@ -819,6 +858,17 @@ sap.ui.define([
 				}));
 			}
 		},
+		buildEstacionFilter: function (estacionKey) {
+			if (!estacionKey) return null;
+			var formatted = this.ensureEstacionKey(estacionKey);
+			return new sap.ui.model.Filter("Estacion", sap.ui.model.FilterOperator.EQ, formatted);
+		},
+
+		ensureEstacionKey: function (estacionKey) {
+			if (!estacionKey || typeof estacionKey !== "string") return estacionKey;
+			return estacionKey.charAt(0) === "?" ? estacionKey : "?" + estacionKey;
+		},
+
 
 		formatDateTime: function (dateString) {
 			if (!dateString) return "";
@@ -1004,7 +1054,7 @@ sap.ui.define([
 			this.loadFiltersRegion();
 		},
 
-		onErrorEmpresa: function () {},
+		onErrorEmpresa: function () { },
 
 		loadLimitacionesTecnicas: function (Empresa, filters, localFilters) {
 			var that = this;
@@ -1047,6 +1097,9 @@ sap.ui.define([
 				oModel3.setSizeLimit(9999);
 				that.getView().setModel(oModel3, "ReporteModel");
 				that.byId("tablaIS").getAggregation("_table").getBinding("items").filter(localFilters || []);
+				setTimeout(function () {
+					that._setupTableScrollSync();
+				}, 0);
 				that.dialogLoading.close();
 			}, function (err) {
 				that.dialogLoading.close();
@@ -1060,10 +1113,18 @@ sap.ui.define([
 			var localFilters = []; //only for rare things, like contains
 			var filterData = this.getView().getModel("filterModel").getData();
 
-			if (filterData.Estacion) {
-				filters.push(new sap.ui.model.Filter("Estacion", sap.ui.model.FilterOperator.EQ, filterData.Estacion));
-			}
+			
 
+
+	if (filterData.Estacion && filterData.CodEstacion) {
+				filters.push(new sap.ui.model.Filter({
+					filters: [
+						new sap.ui.model.Filter("Estacion", sap.ui.model.FilterOperator.EQ, filterData.Estacion),
+						new sap.ui.model.Filter("Estacion", sap.ui.model.FilterOperator.EQ, filterData.CodEstacion)
+					],
+					and: false  
+				}));
+			}
 			if (filterData.Equipo) {
 				filters.push(new sap.ui.model.Filter("Equipo", sap.ui.model.FilterOperator.EQ, filterData.Equipo));
 			}
@@ -1244,34 +1305,34 @@ sap.ui.define([
 					formatter: this.formatAlcance2,
 					extraParams: [this.getView().getModel("AlcancesModel").getData().AlcancesModel]
 				}, {
-					path: "Estacion",
-					formatter: jQuery.proxy(this.formatEstacion, this),
-					extraParams: [this.getView().getModel("Estaciones").getData().Estaciones]
-				}, {
-					path: "Equipo",
-					formatter: jQuery.proxy(this.formatEquipo, this),
-					extraParams: [this.getView().getModel("EquiposTabla").getData().Equipos]
-				}, {
-					path: "Fechainicio",
-					formatter: this.formatDate
-				}, {
-					path: "Fechapfin",
-					formatter: this.formatDate
-				}, "Descripcion", "Causa", "Infnombre", "Regnombre", "Orden", "Licencia", {
-					path: "Fecharfin",
-					formatter: this.formatDate
-				}, {
-					path: "Tiposolucion",
-					formatter: this.formatTipoSolucion
-				}, "Resumensolucion", {
-					path: "Motivo",
-					formatter: this.formatMotivo,
-					extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
-				}, {
-					path: "Plazo",
-					formatter: this.formatPlazo,
-					extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
-				}, "Equipoad", "CanSupNombre", "CanJefNombre"],
+						path: "Estacion",
+						formatter: jQuery.proxy(this.formatEstacion, this),
+						extraParams: [this.getView().getModel("Estaciones").getData().Estaciones]
+					}, {
+						path: "Equipo",
+						formatter: jQuery.proxy(this.formatEquipo, this),
+						extraParams: [this.getView().getModel("EquiposTabla").getData().Equipos]
+					}, {
+						path: "Fechainicio",
+						formatter: this.formatDate
+					}, {
+						path: "Fechapfin",
+						formatter: this.formatDate
+					}, "Descripcion", "Causa", "Infnombre", "Regnombre", "Orden", "Licencia", {
+						path: "Fecharfin",
+						formatter: this.formatDate
+					}, {
+						path: "Tiposolucion",
+						formatter: this.formatTipoSolucion
+					}, "Resumensolucion", {
+						path: "Motivo",
+						formatter: this.formatMotivo,
+						extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
+					}, {
+						path: "Plazo",
+						formatter: this.formatPlazo,
+						extraParams: [this.getView().getModel("ReporteModel").getData().Reporte]
+					}, "Equipoad", "CanSupNombre", "CanJefNombre"],
 
 				fileName: "ReportesLimitaciones.xls",
 				serverFilters: this.serverFilters.concat([
@@ -1290,6 +1351,10 @@ sap.ui.define([
 			if (New) {
 				this._generateMsgStrip(New);
 			}
+			var that = this;
+			setTimeout(function () {
+				that._setupTableScrollSync();
+			}, 0);
 		},
 
 		_generateMsgStrip: function (New) {
@@ -1359,5 +1424,120 @@ sap.ui.define([
 			var data = evt.getSource().getBindingContext("ReporteModel").getObject();
 			this.pruebaPdf(data);
 		},
+
+		_setupTableScrollSync: function () {
+			var tableWrapper = this.byId("tablaIS");
+			if (!tableWrapper) {
+				return;
+			}
+
+			var table = tableWrapper.getAggregation("_table");
+			if (!table) {
+				return;
+			}
+
+			var listEl = table.getDomRef();
+			var tableEl = table.getTableDomRef ? table.getTableDomRef() : null;
+			if (!listEl) {
+				return;
+			}
+
+			var scrollEl = listEl.querySelector(".sapMListTblCnt") || listEl;
+			if (tableEl) {
+				var node = tableEl;
+				while (node && node !== listEl) {
+					if (node.scrollWidth > node.clientWidth) {
+						scrollEl = node;
+						break;
+					}
+					node = node.parentElement;
+				}
+			}
+
+			this._teardownTableScrollSync();
+
+			var footerEl = this.byId("tableFooter").getDomRef();
+			var filterPanel = this.byId("filterPanel");
+			var filterPanelEl = filterPanel ? filterPanel.getDomRef() : null;
+			var tableContainer = this.byId("tableContainer");
+			var tableContainerEl = tableContainer ? tableContainer.getDomRef() : null;
+
+			var updateTableHeight = function () {
+				if (!tableContainerEl || !footerEl) {
+					return;
+				}
+				var rect = tableContainerEl.getBoundingClientRect();
+				var bottomSpace = footerEl.offsetHeight + 4;
+				var available = window.innerHeight - rect.top - bottomSpace;
+				if (available < 0) {
+					available = 0;
+				}
+				tableContainerEl.style.height = available + "px";
+				tableContainerEl.style.maxHeight = available + "px";
+				var headerEl = listEl.querySelector(".sapMListTblHeader") || listEl.querySelector("thead");
+				var headerHeight = headerEl ? headerEl.offsetHeight : 0;
+				var bodyAvailable = available - headerHeight;
+				if (bodyAvailable < 0) {
+					bodyAvailable = 0;
+				}
+				scrollEl.style.height = bodyAvailable + "px";
+				scrollEl.style.maxHeight = bodyAvailable + "px";
+				scrollEl.style.overflowY = "auto";
+			};
+
+			var updateLayout = function () {
+				updateTableHeight();
+			};
+
+			var resizeId = sap.ui.core.ResizeHandler.register(listEl, updateLayout);
+			var footerResizeId = footerEl ? sap.ui.core.ResizeHandler.register(footerEl, updateLayout) : null;
+			var filterResizeId = filterPanelEl ? sap.ui.core.ResizeHandler.register(filterPanelEl, updateLayout) : null;
+			var onWindowResize = function () {
+				updateLayout();
+			};
+			window.addEventListener("resize", onWindowResize);
+
+			table.attachUpdateFinished(updateLayout);
+			updateLayout();
+
+			this._tableScrollSync = {
+				listEl: listEl,
+				scrollEl: scrollEl,
+				updateLayout: updateLayout,
+				resizeId: resizeId,
+				footerResizeId: footerResizeId,
+				filterResizeId: filterResizeId,
+				onWindowResize: onWindowResize,
+				table: table
+			};
+		},
+
+		_teardownTableScrollSync: function () {
+			if (!this._tableScrollSync) {
+				return;
+			}
+
+			var sync = this._tableScrollSync;
+			if (sync.table && sync.updateLayout) {
+				sync.table.detachUpdateFinished(sync.updateLayout);
+			}
+			if (sync.resizeId) {
+				sap.ui.core.ResizeHandler.deregister(sync.resizeId);
+			}
+			if (sync.footerResizeId) {
+				sap.ui.core.ResizeHandler.deregister(sync.footerResizeId);
+			}
+			if (sync.filterResizeId) {
+				sap.ui.core.ResizeHandler.deregister(sync.filterResizeId);
+			}
+			if (sync.onWindowResize) {
+				window.removeEventListener("resize", sync.onWindowResize);
+			}
+			this._tableScrollSync = null;
+		},
+
+		onExit: function () {
+			this._teardownTableScrollSync();
+		}
 	});
 });
