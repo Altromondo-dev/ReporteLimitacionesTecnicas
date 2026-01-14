@@ -159,6 +159,7 @@ sap.ui.define([
 				growingScrollToLoad: false,
 				sticky: [sap.m.Sticky.ColumnHeaders],
 				fixedLayout: this.getFixedLayout() !== false,
+				width: "auto",
 				itemPress: this.getItemPress() || null,
 				columns: columns,
 				items: {
@@ -203,6 +204,16 @@ sap.ui.define([
 			);
 		},
 
+		formatCsvValue: function (value) {
+			if (value === null || value === undefined) {
+				return "\"\"";
+			}
+			var text = String(value);
+			text = text.replace(/\r\n|\r|\n/g, " ");
+			text = text.replace(/"/g, "\"\"");
+			return "\"" + text + "\"";
+		},
+
 		exportBindingCSV: function (metadata) {
 			//TODO hacerlo sin ingresar a la variable de sapui5
 			var headers = metadata.headers;
@@ -229,9 +240,9 @@ sap.ui.define([
 								value = property.formatter(value);
 							}
 						}
-						row.push(value);
+						row.push(this.formatCsvValue(value));
 					} else {
-						row.push(obj[property]);
+						row.push(this.formatCsvValue(obj[property]));
 					}
 
 				}
@@ -275,6 +286,7 @@ sap.ui.define([
 
 		exportOdataToCSV: function (options) {
 			var fd = FilterProcessor;
+			var formatCsvValue = this.formatCsvValue.bind(this);
 			//serverFilters, clientFilters, successCallback, errorCallback
 			var serverFilters = options.serverFilters;
 			var clientFilters = options.clientFilters;
@@ -399,9 +411,9 @@ sap.ui.define([
 										value = property.formatter(value);
 									}
 								}
-								row.push("\"" + value + "\"");
+								row.push(formatCsvValue(value));
 							} else {
-								row.push("\"" + obj[property] + "\"");
+								row.push(formatCsvValue(obj[property]));
 							}
 						}
 						csv.push(row.join(";"));

@@ -104,7 +104,12 @@ table .sapUiIcon.inactive {
 .FlexPage {
 	padding: 15px;
 	background-color: #fff;
+	height: calc(100vh - 60px);
 	max-height: calc(100vh - 60px);
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow: hidden;
 }
 
 .FlexPage .sapUiCompFilterBar{
@@ -206,6 +211,63 @@ html.sap-desktop .sapContrast.sapMIBar.sapMFooter-CTX {
     padding-left: 5px;
     padding-right: 0;
 }
+
+.customTable.sapMList {
+	height: 100%;
+	overflow: hidden;
+}
+
+.customTable .sapMListTblCnt {
+	height: auto;
+	overflow-y: auto;
+	overflow-x: auto;
+	box-sizing: border-box;
+}
+
+.customTable.sapMList .sapMListTbl {
+	min-width: 100%;
+	width: max-content;
+}
+
+.tableContainer {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow: hidden;
+}
+
+.tableContainer .customTable {
+	height: 100%;
+}
+
+.tableContainer .sapMListTblHeader {
+	position: sticky;
+	top: 0;
+	z-index: 2;
+}
+
+.tableStickyFooter {
+	position: fixed;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 6;
+	background-color: #fff;
+	padding: 6px 15px 4px;
+	border-top: 1px solid #d0d0d0;
+	box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.footerExport {
+	padding-bottom: 6px;
+}
+
+.appVersion {
+	color: #666;
+	font-size: 12px;
+	margin-right: 8px;
+	align-self: center;
+}
+
 
 .customTable tr:nth-child(odd) {
     background-color: #e9f1fa;
@@ -425,4 +487,3 @@ html.sap-desktop .sapContrast.sapMIBar.sapMFooter-CTX {
 .shortTable thead>tr>th:nth-of-type(17){
 	width:100px;
 }
-
