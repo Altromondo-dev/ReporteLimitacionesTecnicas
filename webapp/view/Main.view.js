@@ -374,11 +374,13 @@ sap.ui.jsview("transener.technicalLimitations.view.Main", {
 								})
 							]
 						}).addStyleClass("FilterPanel"),
-						new sap.m.ScrollContainer({
-							height: "400px",   
-							vertical: true,
-							horizontal: false,
-							content: [
+						new sap.m.VBox({
+							id: oController.createId("tableContainer"),
+							layoutData: new sap.m.FlexItemData({
+								growFactor: 1,
+								baseSize: "0%"
+							}),
+							items: [
 								new is.Table({
 									//visible: false,
 									id: oController.createId("tablaIS"),
@@ -685,12 +687,10 @@ sap.ui.jsview("transener.technicalLimitations.view.Main", {
 										}
 
 									}
-								}).addStyleClass("noWrap shortTable customTable"),
+								}).addStyleClass("noWrap shortTable customTable")
 							]
-						}),
-						new sap.m.Panel({
-							id: oController.createId("PDetail")
-						})
+						}).addStyleClass("tableContainer"),
+						tableFooter,
 
 					]
 				}).addStyleClass("FlexPage").addEventDelegate({
